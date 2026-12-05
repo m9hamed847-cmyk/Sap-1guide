@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#050A22"/>
+  <rect x="44" y="40" width="712" height="420" rx="14" fill="#172042" opacity="0.55" stroke="#3D5170" stroke-width="2"/>
+  <!-- 555 Timer IC -->
+  <rect x="110" y="130" width="160" height="120" rx="8" fill="#050A22" stroke="#5FC1C1" stroke-width="2"/>
+  <text x="190" y="196" fill="#E8F1F5" font-family="Orbitron, sans-serif" font-size="22" font-weight="700" text-anchor="middle">NE555</text>
+  <!-- Square Wave Clock Trace -->
+  <path d="M270 190 H320 V140 H365 V190 H410 V140 H455 V190 H495" fill="none" stroke="#5FC1C1" stroke-width="3"/>
+  <!-- Ring Counter T1-T6 -->
+  <rect x="495" y="100" width="210" height="220" rx="10" fill="#050A22" stroke="#3D5170" stroke-width="2"/>
+  <text x="600" y="132" fill="#5FC1C1" font-family="Orbitron, sans-serif" font-size="14" font-weight="700" text-anchor="middle">RING COUNTER</text>
+  <g font-family="Orbitron, sans-serif" font-size="13" font-weight="700">
+    <rect x="520" y="152" width="70" height="36" rx="6" fill="#172042" stroke="#5FC1C1"/>
+    <text x="555" y="175" fill="#5FC1C1" text-anchor="middle">T1</text>
+    <rect x="610" y="152" width="70" height="36" rx="6" fill="#172042" stroke="#3D5170"/>
+    <text x="645" y="175" fill="#9DB1CB" text-anchor="middle">T2</text>
+    <rect x="520" y="202" width="70" height="36" rx="6" fill="#172042" stroke="#3D5170"/>
+    <text x="555" y="225" fill="#9DB1CB" text-anchor="middle">T3</text>
+    <rect x="610" y="202" width="70" height="36" rx="6" fill="#172042" stroke="#3D5170"/>
+    <text x="645" y="225" fill="#9DB1CB" text-anchor="middle">T4</text>
+    <rect x="520" y="252" width="70" height="36" rx="6" fill="#172042" stroke="#3D5170"/>
+    <text x="555" y="275" fill="#9DB1CB" text-anchor="middle">T5</text>
+    <rect x="610" y="252" width="70" height="36" rx="6" fill="#172042" stroke="#3D5170"/>
+    <text x="645" y="275" fill="#9DB1CB" text-anchor="middle">T6</text>
+  </g>
+  <!-- Tactile Pushbutton -->
+  <rect x="135" y="290" width="110" height="65" rx="10" fill="#172042" stroke="#3D5170" stroke-width="2"/>
+  <circle cx="190" cy="322" r="18" fill="#050A22" stroke="#5FC1C1" stroke-width="2"/>
+  <text x="190" y="382" fill="#9DB1CB" font-family="Space Grotesk, monospace" font-size="12" text-anchor="middle">MANUAL STEP</text>
+  <text x="400" y="424" fill="#5FC1C1" font-family="Orbitron, sans-serif" font-size="13" font-weight="700" text-anchor="middle">555 TIMER CLOCK &amp; T1–T6 CONTROL SEQUENCER</text>
+</svg>

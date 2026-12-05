@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAP-1 Computer — 8-Bit Breadboard Architecture</title>
+  <meta name="description" content="University engineering project showcasing an 8-bit SAP-1 (Simple-As-Possible) computer built on solderless breadboards with TTL 74LS ICs, jumper wires, resistors, and LEDs." />
+
+  <!-- Google Fonts: Orbitron & Space Grotesk (Display), Inter (Body), Cairo & Tajawal (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Skip to main content for keyboard accessibility -->
+  <a href="#hero" class="skip-link">Skip to content</a>
+
+  <!-- Custom Glowing Cursor Trail (Desktop non-touch only) -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Full-Screen Animated PCB Canvas Background -->
+  <canvas id="pcb-canvas" class="pcb-canvas" aria-hidden="true"></canvas>
+
+  <!-- Boot-Up Intro Screen -->
+  <div id="boot-screen" class="boot-screen" role="dialog" aria-modal="true" aria-label="System boot sequence">
+    <div class="boot-panel glass-card">
+      <div class="boot-header">
+        <span class="boot-led" aria-hidden="true"></span>
+        <span class="boot-chip-id">SAP-1 // TTL-8BIT</span>
+      </div>
+      <h2 class="boot-title" data-i18n="bootInit">INITIALIZING SAP-1 HARDWARE INTERFACE</h2>
+      <ul id="boot-log-list" class="boot-logs" aria-live="polite"></ul>
+      <div class="boot-progress-wrap" aria-hidden="true">
+        <div id="boot-progress-bar" class="boot-progress-bar"></div>
+      </div>
+      <div class="boot-footer">
+        <span id="boot-percent" class="boot-percent">0%</span>
+        <button id="boot-skip-btn" class="btn btn-ghost btn-sm" type="button" data-i18n="bootSkip">Skip Boot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="SAP-1 Home">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-text" data-i18n="navLogo">SAP-1</span>
+        <span class="brand-sub">8-BIT</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#team" class="nav-link" data-section="team" data-i18n="navTeam">Team</a>
+        <a href="#about" class="nav-link" data-section="about" data-i18n="navAbout">About</a>
+        <a href="#architecture" class="nav-link" data-section="architecture" data-i18n="navArch">Architecture</a>
+        <a href="#hardware" class="nav-link" data-section="hardware" data-i18n="navHardware">Hardware</a>
+        <a href="#gallery" class="nav-link" data-section="gallery" data-i18n="navGallery">Gallery</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language between English and Arabic">
+          <span class="lang-pill" data-lang="en">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-pill" data-lang="ar">عربي</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <a href="#team" class="mobile-nav-link" data-section="team" data-i18n="navTeam">Team</a>
+      <a href="#about" class="mobile-nav-link" data-section="about" data-i18n="navAbout">About</a>
+      <a href="#architecture" class="mobile-nav-link" data-section="architecture" data-i18n="navArch">Architecture</a>
+      <a href="#hardware" class="mobile-nav-link" data-section="hardware" data-i18n="navHardware">Hardware</a>
+      <a href="#gallery" class="mobile-nav-link" data-section="gallery" data-i18n="navGallery">Gallery</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 1. HERO SECTION                                                     -->
+    <!-- =================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge reveal-item">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">8-BIT BREADBOARD COMPUTER</span>
+          </div>
+
+          <h1 class="hero-title glitch-text reveal-item" data-text="SAP-1 Computer" data-i18n-glitch="heroTitle">
+            SAP-1 Computer
+          </h1>
+
+          <p class="hero-tagline reveal-item">
+            <span data-i18n="heroTaglinePrefix">Simple-As-Possible Architecture — </span>
+            <span id="typed-tagline" class="typed-tagline"></span>
+            <span class="typed-cursor" aria-hidden="true">_</span>
+          </p>
+
+          <p class="hero-desc reveal-item" data-i18n="heroDesc">
+            An educational 8-bit computer constructed completely from scratch on solderless breadboards using TTL logic gates, registers, resistors, and LEDs—bringing Malvino’s classic SAP-1 architecture to physical life.
+          </p>
+
+          <div class="hero-ctas reveal-item">
+            <a href="#team" class="btn btn-primary ripple-btn" data-i18n="heroCtaTeam">Meet the Team</a>
+            <a href="#architecture" class="btn btn-outline ripple-btn" data-i18n="heroCtaExplore">Explore the Project</a>
+          </div>
+        </div>
+
+        <!-- Animated SVG Breadboard Preview -->
+        <div class="hero-visual reveal-item">
+          <div class="breadboard-frame glass-card">
+            <div class="breadboard-topbar">
+              <span class="bb-label" data-i18n="heroBoardLabel">LIVE BREADBOARD PREVIEW</span>
+              <div class="bb-clk-readout">
+                <span data-i18n="heroBoardCounter">BINARY CLK</span>
+                <code id="hero-binary-readout" dir="ltr">00000000</code>
+              </div>
+            </div>
+            <svg id="hero-breadboard-svg" class="hero-breadboard-svg" viewBox="0 0 560 400" role="img" aria-label="Animated SAP-1 breadboard with jumper wires plugging in, glowing resistors, and counting binary LEDs"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Circuit Trace Section Divider -->
+    <div class="circuit-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path class="trace-path" d="M0 22 H420 L442 8 H758 L780 22 H1200" />
+        <circle class="trace-via" cx="420" cy="22" r="4" />
+        <circle class="trace-via" cx="442" cy="8" r="4" />
+        <circle class="trace-via" cx="758" cy="8" r="4" />
+        <circle class="trace-via" cx="780" cy="22" r="4" />
+        <circle class="trace-pulse" cx="0" cy="22" r="4" />
+      </svg>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 1B. TEAM (FIRST SECTION AFTER HERO)                                 -->
+    <!-- =================================================================== -->
+    <section id="team" class="section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-tag" data-i18n="teamTag">01 // ENGINEERS</span>
+          <h2 class="section-title" data-i18n="teamTitle">Meet the Team</h2>
+          <p class="section-subtitle" data-i18n="teamSubtitle">
+            The engineering students behind the schematic design, breadboard assembly, and hardware verification. Click any card for full details.
+          </p>
+        </div>
+
+        <div id="team-grid" class="team-grid"></div>
+      </div>
+    </section>
+
+    <div class="circuit-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path class="trace-path" d="M0 22 H420 L442 8 H758 L780 22 H1200" />
+        <circle class="trace-via" cx="420" cy="22" r="4" />
+        <circle class="trace-via" cx="442" cy="8" r="4" />
+        <circle class="trace-via" cx="758" cy="8" r="4" />
+        <circle class="trace-via" cx="780" cy="22" r="4" />
+        <circle class="trace-pulse" cx="0" cy="22" r="4" />
+      </svg>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. ABOUT THE PROJECT                                                -->
+    <!-- =================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-tag" data-i18n="aboutTag">02 // OVERVIEW</span>
+          <h2 class="section-title" data-i18n="aboutTitle">About the Project</h2>
+          <p class="section-subtitle" data-i18n="aboutSubtitle">
+            From Boolean logic gates to a programmable 8-bit stored-program machine—engineered on breadboards to expose every wire, clock edge, and control signal.
+          </p>
+        </div>
+
+        <!-- Animated Counters Grid -->
+        <div id="stats-grid" class="stats-grid"></div>
+
+        <!-- Feature Highlight Cards -->
+        <div id="about-cards-grid" class="about-cards-grid"></div>
+      </div>
+    </section>
+
+    <div class="circuit-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path class="trace-path" d="M0 22 H300 L322 36 H878 L900 22 H1200" />
+        <circle class="trace-via" cx="300" cy="22" r="4" />
+        <circle class="trace-via" cx="322" cy="36" r="4" />
+        <circle class="trace-via" cx="878" cy="36" r="4" />
+        <circle class="trace-via" cx="900" cy="22" r="4" />
+      </svg>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 3. ARCHITECTURE (EXACT SAP-1 INTERACTIVE SVG DIAGRAM)               -->
+    <!-- =================================================================== -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-tag" data-i18n="archTag">03 // BLOCK DIAGRAM &amp; SIMULATOR</span>
+          <h2 class="section-title" data-i18n="archTitle">SAP-1 Architecture</h2>
+          <p class="section-subtitle" data-i18n="archSubtitle">
+            Interactive schematic matching the classic SAP-1 block diagram. Press Play to watch the Ring Counter step from T1 to T6, flip the 12-bit CON word, and pulse data across the 8-bit W-Bus.
+          </p>
+        </div>
+
+        <div class="arch-workspace glass-card reveal-item">
+          <!-- Simulator Controls Bar -->
+          <div class="arch-toolbar">
+            <div class="arch-controls">
+              <button id="arch-play-btn" class="btn btn-primary btn-sm ripple-btn" type="button">
+                <span class="btn-icon" aria-hidden="true">▶</span>
+                <span id="arch-play-label" data-i18n="archPlay">Play</span>
+              </button>
+              <button id="arch-step-btn" class="btn btn-outline btn-sm ripple-btn" type="button" data-i18n="archStep">Step</button>
+              <button id="arch-reset-btn" class="btn btn-ghost btn-sm ripple-btn" type="button" data-i18n="archReset">Reset</button>
+            </div>
+
+            <div class="arch-speed-wrap">
+              <label for="arch-speed-slider" data-i18n="archSpeed">Speed</label>
+              <input id="arch-speed-slider" type="range" min="0.5" max="3" step="0.25" value="1" />
+              <span id="arch-speed-value" class="speed-badge" dir="ltr">1.0x</span>
+            </div>
+
+            <div class="arch-program-wrap">
+              <span class="program-label" data-i18n="archProgramLabel">Demo Program:</span>
+              <code class="program-code" dir="ltr">LDA 9H → ADD AH → SUB BH → OUT → HLT</code>
+            </div>
+          </div>
+
+          <!-- Live Micro-Step Status Strip -->
+          <div class="arch-status-strip">
+            <div class="status-pill">
+              <span class="status-k" data-i18n="archStateLabel">T-State</span>
+              <strong id="sim-tstate" class="status-v" dir="ltr">T1</strong>
+            </div>
+            <div class="status-pill">
+              <span class="status-k" data-i18n="archInstrLabel">Instruction</span>
+              <strong id="sim-instr" class="status-v" dir="ltr">LDA 9H</strong>
+            </div>
+            <div class="status-pill status-pill-wide">
+              <span class="status-k" data-i18n="archOpLabel">Micro-Operation</span>
+              <strong id="sim-op" class="status-v">Ready — Press Play or Step to execute</strong>
+            </div>
+          </div>
+
+          <!-- Mobile Horizontal Scroll Hint -->
+          <div class="arch-hints">
+            <span class="mobile-scroll-hint" data-i18n="archMobileHint">Scroll horizontally to inspect the full SAP-1 schematic →</span>
+            <span class="tooltip-hint" data-i18n="archTooltipHint">Hover any block to inspect its role &amp; control signals</span>
+          </div>
+
+          <!-- Interactive SVG Diagram Container -->
+          <div class="arch-svg-scroll" dir="ltr">
+            <div class="arch-svg-stage">
+              <svg id="sap1-diagram-svg" class="sap1-diagram-svg" viewBox="0 0 1120 790" role="img" aria-label="Interactive SAP-1 8-bit computer architecture block diagram"></svg>
+
+              <!-- Floating Tooltip on Block Hover -->
+              <div id="arch-tooltip" class="arch-tooltip glass-card" role="tooltip" hidden>
+                <div class="tooltip-head">
+                  <h4 id="tooltip-title"></h4>
+                  <span id="tooltip-bits" class="tooltip-bits"></span>
+                </div>
+                <p id="tooltip-desc"></p>
+                <div id="tooltip-signals" class="tooltip-signals" dir="ltr"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 12-Bit CON Word Readout Bar (HTML mirrored with SVG for razor-sharp overlines) -->
+          <div class="con-word-bar" dir="ltr">
+            <div class="con-word-title">CON WORD (12-BIT)</div>
+            <div id="con-word-bits" class="con-word-bits"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="circuit-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path class="trace-path" d="M0 22 H480 L504 10 H696 L720 22 H1200" />
+        <circle class="trace-via" cx="480" cy="22" r="4" />
+        <circle class="trace-via" cx="504" cy="10" r="4" />
+        <circle class="trace-via" cx="696" cy="10" r="4" />
+        <circle class="trace-via" cx="720" cy="22" r="4" />
+      </svg>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 4. HARDWARE / COMPONENTS                                            -->
+    <!-- =================================================================== -->
+    <section id="hardware" class="section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-tag" data-i18n="hwTag">04 // PHYSICAL BUILD</span>
+          <h2 class="section-title" data-i18n="hwTitle">Hardware &amp; Components</h2>
+          <p class="section-subtitle" data-i18n="hwSubtitle">
+            Every subsystem is assembled from discrete electronic components—no microcontrollers, no FPGAs, only pure TTL digital logic.
+          </p>
+        </div>
+
+        <div id="hardware-grid" class="hardware-grid"></div>
+      </div>
+    </section>
+
+    <div class="circuit-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path class="trace-path" d="M0 22 H520 L542 8 H658 L680 22 H1200" />
+        <circle class="trace-via" cx="520" cy="22" r="4" />
+        <circle class="trace-via" cx="542" cy="8" r="4" />
+        <circle class="trace-via" cx="658" cy="8" r="4" />
+        <circle class="trace-via" cx="680" cy="22" r="4" />
+      </svg>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 6. GALLERY                                                          -->
+    <!-- =================================================================== -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-tag" data-i18n="galTag">05 // HARDWARE GALLERY</span>
+          <h2 class="section-title" data-i18n="galTitle">Build Gallery</h2>
+          <p class="section-subtitle" data-i18n="galSubtitle">
+            Close-up views of the wired breadboards, 8-bit W-Bus, ALU module, and clock sequencer. Click any photo to expand.
+          </p>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="power-indicator">
+          <span class="power-led" aria-hidden="true"></span>
+          <span class="power-text" data-i18n="footerPower">POWER ON // 5.00V DC</span>
+        </div>
+        <h3 id="footer-team-name">SAP-1 Hardware Engineering Team</h3>
+        <p id="footer-university">Faculty of Engineering — Computer &amp; Systems Engineering Dept.</p>
+        <p id="footer-course" class="footer-course">Digital Logic &amp; Computer Architecture Lab</p>
+      </div>
+
+      <div class="footer-meta">
+        <div id="footer-links" class="footer-links"></div>
+        <p class="footer-copy">
+          &copy; <span id="footer-year">2026</span>
+          <span data-i18n="footerRights">Built with TTL Logic &amp; Precision Wiring.</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- TEAM MEMBER MODAL                                                     -->
+  <!-- ===================================================================== -->
+  <div id="team-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-member-name" hidden>
+    <div class="modal-card glass-card">
+      <button id="team-modal-close" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <div class="modal-body">
+        <div class="modal-avatar-wrap">
+          <div class="neon-ring" aria-hidden="true"></div>
+          <img id="modal-member-photo" src="" alt="" class="modal-avatar" />
+        </div>
+        <div class="modal-info">
+          <h3 id="modal-member-name"></h3>
+          <p id="modal-member-role" class="modal-role"></p>
+          <p id="modal-member-bio" class="modal-bio"></p>
+          <div id="modal-member-links" class="modal-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GALLERY LIGHTBOX                                                      -->
+  <!-- ===================================================================== -->
+  <div id="lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-card glass-card">
+      <button id="lightbox-close" class="modal-close" type="button" aria-label="Close lightbox">&times;</button>
+      <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">&#8250;</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption>
+          <span id="lightbox-tag" class="lightbox-tag"></span>
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-caption"></p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Project Scripts (Never blocked by external CDNs) -->
+  <script src="js/config.js" defer></script>
+  <script src="js/background.js" defer></script>
+  <script src="js/hero-breadboard.js" defer></script>
+  <script src="js/architecture.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+  <!-- Optional GSAP enhancement loaded asynchronously -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" async></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" async></script>
+</body>
+</html>

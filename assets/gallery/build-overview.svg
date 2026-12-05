@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="gGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#172042"/>
+      <stop offset="100%" stop-color="#050A22"/>
+    </radialGradient>
+    <pattern id="pinGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.4" fill="#3D5170" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#gGlow)"/>
+  <rect x="44" y="38" width="712" height="424" rx="14" fill="#050A22" stroke="#3D5170" stroke-width="2"/>
+  <rect x="58" y="52" width="684" height="396" rx="10" fill="url(#pinGrid)"/>
+  <!-- Power Rails -->
+  <line x1="70" y1="68" x2="730" y2="68" stroke="#5FC1C1" stroke-width="2" opacity="0.7"/>
+  <line x1="70" y1="78" x2="730" y2="78" stroke="#3D5170" stroke-width="2"/>
+  <line x1="70" y1="422" x2="730" y2="422" stroke="#5FC1C1" stroke-width="2" opacity="0.7"/>
+  <line x1="70" y1="432" x2="730" y2="432" stroke="#3D5170" stroke-width="2"/>
+  <!-- 4 Breadboard Modules -->
+  <g stroke="#3D5170" stroke-width="1.5" fill="#172042">
+    <rect x="86" y="102" width="180" height="130" rx="8"/>
+    <rect x="86" y="268" width="180" height="130" rx="8"/>
+    <rect x="534" y="102" width="180" height="130" rx="8"/>
+    <rect x="534" y="268" width="180" height="130" rx="8"/>
+  </g>
+  <!-- Center 8-Bit W-Bus Spine -->
+  <g stroke="#5FC1C1" stroke-width="2.2" fill="none" opacity="0.88">
+    <line x1="364" y1="90" x2="364" y2="410"/>
+    <line x1="374" y1="90" x2="374" y2="410"/>
+    <line x1="384" y1="90" x2="384" y2="410"/>
+    <line x1="394" y1="90" x2="394" y2="410"/>
+    <line x1="404" y1="90" x2="404" y2="410"/>
+    <line x1="414" y1="90" x2="414" y2="410"/>
+    <line x1="424" y1="90" x2="424" y2="410"/>
+    <line x1="434" y1="90" x2="434" y2="410"/>
+  </g>
+  <!-- Cross Jumper Wires -->
+  <g stroke="#5FC1C1" stroke-width="2" fill="none" opacity="0.7">
+    <path d="M266 142 H315 L335 162 H364"/>
+    <path d="M266 172 H305 L325 192 H384"/>
+    <path d="M266 318 H320 L340 298 H374"/>
+    <path d="M534 142 H485 L465 162 H434"/>
+    <path d="M534 176 H495 L475 196 H414"/>
+    <path d="M534 328 H480 L460 308 H424"/>
+  </g>
+  <!-- DIP ICs inside modules -->
+  <g fill="#050A22" stroke="#5FC1C1" stroke-width="1.5">
+    <rect x="122" y="132" width="108" height="36" rx="4"/>
+    <rect x="122" y="298" width="108" height="36" rx="4"/>
+    <rect x="570" y="132" width="108" height="36" rx="4"/>
+    <rect x="570" y="298" width="108" height="36" rx="4"/>
+  </g>
+  <!-- Status LEDs -->
+  <g fill="#5FC1C1">
+    <circle cx="116" cy="206" r="5"/><circle cx="136" cy="206" r="5" opacity="0.3"/>
+    <circle cx="156" cy="206" r="5"/><circle cx="176" cy="206" r="5"/>
+    <circle cx="586" cy="368" r="5"/><circle cx="606" cy="368" r="5" opacity="0.3"/>
+    <circle cx="626" cy="368" r="5"/><circle cx="646" cy="368" r="5"/>
+    <circle cx="666" cy="368" r="5" opacity="0.3"/><circle cx="686" cy="368" r="5"/>
+  </g>
+  <g fill="#E8F1F5" font-family="Orbitron, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="176" y="155">PC / MAR</text>
+    <text x="176" y="321">16x8 RAM / IR</text>
+    <text x="624" y="155">ACC A / ALU</text>
+    <text x="624" y="321">OUT / LEDS</text>
+    <text x="400" y="458" fill="#5FC1C1" font-size="12">SAP-1 BREADBOARD SYSTEM OVERVIEW</text>
+  </g>
+</svg>

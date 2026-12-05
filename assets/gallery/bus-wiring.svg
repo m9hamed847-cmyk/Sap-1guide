@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.5" fill="#3D5170" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#050A22"/>
+  <rect x="40" y="40" width="720" height="420" rx="14" fill="#172042" opacity="0.5" stroke="#3D5170" stroke-width="2"/>
+  <rect x="56" y="56" width="688" height="388" rx="10" fill="url(#dots)"/>
+  <!-- 74LS245 Bus Transceiver DIP IC -->
+  <rect x="270" y="160" width="260" height="90" rx="6" fill="#050A22" stroke="#5FC1C1" stroke-width="2"/>
+  <circle cx="284" cy="205" r="8" fill="#172042" stroke="#3D5170"/>
+  <text x="400" y="211" fill="#E8F1F5" font-family="Orbitron, sans-serif" font-size="20" font-weight="700" text-anchor="middle">74LS245 W-BUS</text>
+  <!-- Top & Bottom IC Pins + Jumper Wires -->
+  <g stroke="#5FC1C1" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M294 160 V98 H120"/>
+    <path d="M324 160 V112 H150"/>
+    <path d="M354 160 V126 H180"/>
+    <path d="M384 160 V140 H210"/>
+    <path d="M414 160 V140 H590"/>
+    <path d="M444 160 V126 H620"/>
+    <path d="M474 160 V112 H650"/>
+    <path d="M504 160 V98 H680"/>
+  </g>
+  <!-- Bottom 8-bit Bus Traces -->
+  <g stroke="#3D5170" stroke-width="3" fill="none">
+    <path d="M294 250 V385"/>
+    <path d="M324 250 V385"/>
+    <path d="M354 250 V385"/>
+    <path d="M384 250 V385"/>
+    <path d="M414 250 V385"/>
+    <path d="M444 250 V385"/>
+    <path d="M474 250 V385"/>
+    <path d="M504 250 V385"/>
+  </g>
+  <!-- Active Signal Pulses -->
+  <g fill="#5FC1C1">
+    <circle cx="294" cy="310" r="5"/><circle cx="354" cy="340" r="5"/>
+    <circle cx="444" cy="295" r="5"/><circle cx="504" cy="355" r="5"/>
+  </g>
+  <text x="400" y="424" fill="#5FC1C1" font-family="Orbitron, sans-serif" font-size="13" font-weight="700" text-anchor="middle">8-BIT TRI-STATE W-BUS ROUTING</text>
+</svg>
