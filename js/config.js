@@ -198,6 +198,16 @@ const TEAM_MEMBERS = [
     photo: createAvatarPlaceholder('AA', 14),
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
+  },
+  {
+    id: 'member-15',
+    name: 'Abdelrahman Elfadali',
+    nameAr: 'عبد الرحمن الفضالي',
+    role: 'Team Member',
+    roleAr: 'عضو الفريق',
+    photo: 'assets/team/abdelrahman-elfadali.jpg',
+    bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
+    bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   }
 ];
 
