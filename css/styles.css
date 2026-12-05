@@ -197,20 +197,27 @@ input {
   font-size: 1.04rem;
 }
 
-/* Glassmorphism Card */
+/* Glassmorphism Card (GPU-friendly: translucent fill without per-card backdrop-blur bottleneck) */
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(23, 32, 66, 0.84);
   border: 1px solid var(--border-slate);
   border-radius: var(--radius-md);
-  box-shadow: 0 14px 36px rgba(5, 10, 34, 0.65);
+  box-shadow: 0 12px 28px rgba(5, 10, 34, 0.6);
   transition:
-    border-color 0.35s var(--ease-smooth),
-    box-shadow 0.35s var(--ease-smooth),
-    transform 0.35s var(--ease-smooth),
-    translate 0.35s var(--ease-smooth),
-    background-color 0.35s var(--ease-smooth);
+    border-color 0.3s var(--ease-smooth),
+    box-shadow 0.3s var(--ease-smooth),
+    transform 0.3s var(--ease-smooth),
+    translate 0.3s var(--ease-smooth),
+    background-color 0.3s var(--ease-smooth);
+}
+
+.navbar,
+.boot-panel,
+.arch-tooltip,
+.modal-card,
+.lightbox-card {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .stat-card,
@@ -219,6 +226,7 @@ input {
 .team-card {
   position: relative;
   overflow: hidden;
+  contain: layout style;
 }
 
 .stat-card::before,
@@ -737,11 +745,16 @@ input {
 .hero-section {
   position: relative;
   z-index: 2;
-  min-height: 100vh;
-  min-height: 100dvh;
   display: flex;
   align-items: center;
-  padding: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + 2rem) 0 3.5rem;
+  padding: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + 2rem) 0 3rem;
+}
+
+@media (min-width: 960px) {
+  .hero-section {
+    min-height: 100svh;
+    padding: calc(var(--nav-height) + 2.5rem) 0 3.5rem;
+  }
 }
 
 .hero-grid {
@@ -823,7 +836,13 @@ input {
   font-weight: 600;
   color: var(--teal);
   margin-bottom: 1rem;
-  min-height: 2.2em;
+  min-height: 5.1em;
+}
+
+@media (min-width: 768px) {
+  .hero-tagline {
+    min-height: 3.3em;
+  }
 }
 
 .typed-cursor {
@@ -849,8 +868,8 @@ input {
 .breadboard-frame {
   padding: 1.15rem;
   border-color: rgba(95, 193, 193, 0.35);
-  box-shadow: var(--glow-teal), 0 24px 54px rgba(5, 10, 34, 0.82);
-  animation: floatBreadboard 5.5s ease-in-out infinite;
+  box-shadow: var(--glow-teal), 0 18px 42px rgba(5, 10, 34, 0.78);
+  animation: floatGentle 5.5s ease-in-out infinite;
 }
 
 .hero-badge {
@@ -1006,7 +1025,6 @@ input {
 .arch-workspace {
   padding: 1.5rem;
   border-color: rgba(61, 81, 112, 0.8);
-  animation: floatGentle 7s ease-in-out infinite;
 }
 
 .arch-toolbar {
@@ -1507,8 +1525,6 @@ input {
   padding: 2rem 1.5rem 1.6rem;
   text-align: center;
   cursor: pointer;
-  transform-style: preserve-3d;
-  will-change: transform, translate;
   animation: floatLevitate 6.2s ease-in-out infinite;
 }
 
@@ -2260,7 +2276,7 @@ html.reduce-motion .reveal-item {
 
   /* Lighter GPU float on small mobile viewports for smooth 60fps */
   .breadboard-frame {
-    animation: floatLevitate 5.5s ease-in-out infinite;
+    animation: floatGentle 5.5s ease-in-out infinite;
   }
 
   @keyframes floatLevitate {
@@ -2268,7 +2284,7 @@ html.reduce-motion .reveal-item {
       translate: 0 0;
     }
     50% {
-      translate: 0 -6px;
+      translate: 0 -5px;
     }
   }
 }

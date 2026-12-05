@@ -53,6 +53,21 @@
 
   const FLOATING_TOKENS = ['0', '1', '0', '1', 'W-BUS', 'T1', 'T6', '8-BIT', '0x19', 'CLK'];
 
+  // Cached offscreen glow sprite to avoid per-frame createRadialGradient allocations
+  const pulseSprite = document.createElement('canvas');
+  pulseSprite.width = 24;
+  pulseSprite.height = 24;
+  const spCtx = pulseSprite.getContext('2d');
+  if (spCtx) {
+    const g = spCtx.createRadialGradient(12, 12, 0, 12, 12, 12);
+    g.addColorStop(0, 'rgba(232, 241, 245, 1)');
+    g.addColorStop(0.25, 'rgba(95, 193, 193, 0.92)');
+    g.addColorStop(0.6, 'rgba(95, 193, 193, 0.3)');
+    g.addColorStop(1, 'rgba(95, 193, 193, 0)');
+    spCtx.fillStyle = g;
+    spCtx.fillRect(0, 0, 24, 24);
+  }
+
   function rand(min, max) {
     return Math.random() * (max - min) + min;
   }
@@ -66,7 +81,8 @@
     electrons = [];
     leds = [];
 
-    const traceCount = Math.max(22, Math.min(44, Math.floor((width * height) / 36000)));
+    const isMobile = width < 768;
+    const traceCount = isMobile ? 14 : Math.max(18, Math.min(30, Math.floor((width * height) / 48000)));
 
     for (let i = 0; i < traceCount; i++) {
       const points = [];
@@ -131,7 +147,7 @@
     }
 
     // Flying binary digits & SAP-1 tokens
-    const digitCount = Math.max(36, Math.min(72, Math.floor(width / 20)));
+    const digitCount = isMobile ? 18 : Math.max(26, Math.min(48, Math.floor(width / 28)));
     for (let i = 0; i < digitCount; i++) {
       binaries.push({
         x: rand(0, width),
@@ -150,7 +166,7 @@
     }
 
     // Flying wireframe DIP ICs, Logic Gates, Resistors & LEDs
-    const chipCount = Math.max(12, Math.min(22, Math.floor(width / 82)));
+    const chipCount = isMobile ? 7 : Math.max(10, Math.min(16, Math.floor(width / 96)));
     for (let i = 0; i < chipCount; i++) {
       floatChips.push({
         x: rand(40, width - 40),
@@ -169,7 +185,7 @@
     }
 
     // Luminous flying electron particles
-    const electronCount = Math.max(34, Math.min(72, Math.floor(width / 22)));
+    const electronCount = isMobile ? 18 : Math.max(24, Math.min(44, Math.floor(width / 32)));
     for (let i = 0; i < electronCount; i++) {
       electrons.push({
         x: rand(0, width),
@@ -189,7 +205,7 @@
     const newWidth = window.innerWidth;
     const newHeight = window.innerHeight;
     const widthChanged = Math.abs(newWidth - width) >= 2;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = newWidth;
     height = newHeight;
     canvas.width = Math.floor(width * dpr);
@@ -492,20 +508,7 @@
         const px = pt.x + ox;
         const py = pt.y + oy;
 
-        const grad = ctx.createRadialGradient(px, py, 0, px, py, 11);
-        grad.addColorStop(0, 'rgba(95, 193, 193, 0.98)');
-        grad.addColorStop(0.5, 'rgba(95, 193, 193, 0.36)');
-        grad.addColorStop(1, 'rgba(95, 193, 193, 0)');
-
-        ctx.beginPath();
-        ctx.arc(px, py, 11, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = COLORS.white;
-        ctx.fill();
+        ctx.drawImage(pulseSprite, px - 12, py - 12);
       }
     }
 
