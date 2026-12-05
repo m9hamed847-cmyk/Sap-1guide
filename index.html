@@ -2,7 +2,9 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050A22" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>SAP-1 Computer — 8-Bit Breadboard Architecture</title>
   <meta name="description" content="University engineering project showcasing an 8-bit SAP-1 (Simple-As-Possible) computer built on solderless breadboards with TTL 74LS ICs, jumper wires, resistors, and LEDs." />
 
@@ -264,19 +266,21 @@
           </div>
 
           <!-- Interactive SVG Diagram Container -->
-          <div class="arch-svg-scroll" dir="ltr">
-            <div class="arch-svg-stage">
-              <svg id="sap1-diagram-svg" class="sap1-diagram-svg" viewBox="0 0 1120 790" role="img" aria-label="Interactive SAP-1 8-bit computer architecture block diagram"></svg>
-
-              <!-- Floating Tooltip on Block Hover -->
-              <div id="arch-tooltip" class="arch-tooltip glass-card" role="tooltip" hidden>
-                <div class="tooltip-head">
-                  <h4 id="tooltip-title"></h4>
-                  <span id="tooltip-bits" class="tooltip-bits"></span>
-                </div>
-                <p id="tooltip-desc"></p>
-                <div id="tooltip-signals" class="tooltip-signals" dir="ltr"></div>
+          <div class="arch-diagram-wrap">
+            <div class="arch-svg-scroll" dir="ltr">
+              <div class="arch-svg-stage">
+                <svg id="sap1-diagram-svg" class="sap1-diagram-svg" viewBox="0 0 1120 790" role="img" aria-label="Interactive SAP-1 8-bit computer architecture block diagram"></svg>
               </div>
+            </div>
+
+            <!-- Floating Tooltip on Block Hover / Tap -->
+            <div id="arch-tooltip" class="arch-tooltip glass-card" role="tooltip" hidden>
+              <div class="tooltip-head">
+                <h4 id="tooltip-title"></h4>
+                <span id="tooltip-bits" class="tooltip-bits"></span>
+              </div>
+              <p id="tooltip-desc"></p>
+              <div id="tooltip-signals" class="tooltip-signals" dir="ltr"></div>
             </div>
           </div>
 

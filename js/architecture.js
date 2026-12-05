@@ -568,11 +568,42 @@ window.ArchitectureModule = (function () {
       tooltip.hidden = true;
     }
 
+    let activeTooltipKey = null;
+
     Object.entries(dom.blocks).forEach(([key, node]) => {
-      node.addEventListener('mouseenter', () => showTooltip(key));
-      node.addEventListener('mouseleave', hideTooltip);
-      node.addEventListener('focus', () => showTooltip(key));
-      node.addEventListener('blur', hideTooltip);
+      node.addEventListener('mouseenter', () => {
+        activeTooltipKey = key;
+        showTooltip(key);
+      });
+      node.addEventListener('mouseleave', () => {
+        activeTooltipKey = null;
+        hideTooltip();
+      });
+      node.addEventListener('focus', () => {
+        activeTooltipKey = key;
+        showTooltip(key);
+      });
+      node.addEventListener('blur', () => {
+        activeTooltipKey = null;
+        hideTooltip();
+      });
+      node.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activeTooltipKey === key && !tooltip.hidden) {
+          activeTooltipKey = null;
+          hideTooltip();
+        } else {
+          activeTooltipKey = key;
+          showTooltip(key);
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!tooltip.hidden && !e.target.closest('.sap-block')) {
+        activeTooltipKey = null;
+        hideTooltip();
+      }
     });
   }
 

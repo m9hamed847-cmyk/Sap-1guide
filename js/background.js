@@ -186,13 +186,18 @@
   }
 
   function resize() {
+    const newWidth = window.innerWidth;
+    const newHeight = window.innerHeight;
+    const widthChanged = Math.abs(newWidth - width) >= 2;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = newWidth;
+    height = newHeight;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildScene();
+    if (widthChanged || traces.length === 0) {
+      buildScene();
+    }
     if (isMotionOff()) renderFrame(true);
   }
 
