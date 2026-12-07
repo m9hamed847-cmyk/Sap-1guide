@@ -155,7 +155,7 @@ const TEAM_MEMBERS = [
     nameAr: 'خالد وليد',
     role: 'Team Member',
     roleAr: 'عضو الفريق',
-    photo: createAvatarPlaceholder('KW', 10),
+    photo: 'assets/team/khalid-walid.jpg',
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   },
