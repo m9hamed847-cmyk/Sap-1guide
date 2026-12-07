@@ -75,17 +75,17 @@ const TEAM_MEMBERS = [
     nameAr: 'أحمد سامح',
     role: 'Team Member',
     roleAr: 'عضو الفريق',
-    photo: createAvatarPlaceholder('AS', 2),
+    photo: 'assets/team/ahmed-sameh.jpg',
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   },
   {
     id: 'member-3',
-    name: 'Seif Badr',
-    nameAr: 'سيف بدر',
+    name: 'Seif Ahmed',
+    nameAr: 'سيف أحمد',
     role: 'Team Member',
     roleAr: 'عضو الفريق',
-    photo: createAvatarPlaceholder('SB', 3),
+    photo: 'assets/team/seif-badr.jpg',
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   },
@@ -95,7 +95,7 @@ const TEAM_MEMBERS = [
     nameAr: 'محمد أسامة',
     role: 'Team Member',
     roleAr: 'عضو الفريق',
-    photo: 'assets/team/mohamed-osama.jpg',
+    photo: 'assets/team/mohamed-osama.png',
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   },
@@ -105,7 +105,7 @@ const TEAM_MEMBERS = [
     nameAr: 'عبد الرحمن فيتو',
     role: 'Team Member',
     roleAr: 'عضو الفريق',
-    photo: 'assets/team/abdelrahman-veto.jpg',
+    photo: 'assets/team/abdelrahman-veto.png',
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   },
@@ -115,7 +115,7 @@ const TEAM_MEMBERS = [
     nameAr: 'أحمد وسام',
     role: 'Team Member',
     roleAr: 'عضو الفريق',
-    photo: 'assets/team/ahmed-wessam.jpg',
+    photo: 'assets/team/ahmed-wessam.png',
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   },
@@ -135,7 +135,7 @@ const TEAM_MEMBERS = [
     nameAr: 'سليمان علي',
     role: 'Team Member',
     roleAr: 'عضو الفريق',
-    photo: 'assets/team/soliman-ali.jpg',
+    photo: 'assets/team/soliman-ali.png',
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   },
@@ -145,7 +145,7 @@ const TEAM_MEMBERS = [
     nameAr: 'محمد مصباح',
     role: 'Team Member',
     roleAr: 'عضو الفريق',
-    photo: 'assets/team/mohamed-musbah.jpg',
+    photo: 'assets/team/mohamed-musbah.png',
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   },
@@ -185,17 +185,7 @@ const TEAM_MEMBERS = [
     nameAr: 'كامل الجوادي',
     role: 'Team Member',
     roleAr: 'عضو الفريق',
-    photo: createAvatarPlaceholder('KE', 13),
-    bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
-    bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
-  },
-  {
-    id: 'member-14',
-    name: 'Abdelrahman Ayman',
-    nameAr: 'عبد الرحمن أيمن',
-    role: 'Team Member',
-    roleAr: 'عضو الفريق',
-    photo: createAvatarPlaceholder('AA', 14),
+    photo: 'assets/team/kamel-elgwady.jpg',
     bio: 'Worked on building and implementing the SAP-1 8-bit breadboard computer project.',
     bioAr: 'شارك في بناء وتنفيذ مشروع حاسوب SAP-1 8-بت على ألواح التجارب.'
   },
