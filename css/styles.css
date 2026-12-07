@@ -69,6 +69,10 @@ a,
   touch-action: manipulation;
 }
 
+.lang-pill[data-lang="ar"] {
+  font-family: var(--font-ar);
+}
+
 html[lang="ar"] body {
   font-family: var(--font-ar);
 }
@@ -78,7 +82,17 @@ html[lang="ar"] h2,
 html[lang="ar"] h3,
 html[lang="ar"] h4,
 html[lang="ar"] .section-tag,
-html[lang="ar"] .btn {
+html[lang="ar"] .btn,
+html[lang="ar"] .lang-toggle,
+html[lang="ar"] .nav-link,
+html[lang="ar"] .mobile-nav-link,
+html[lang="ar"] .hero-badge,
+html[lang="ar"] .hw-badge,
+html[lang="ar"] .gallery-tag,
+html[lang="ar"] .power-text,
+html[lang="ar"] .status-k,
+html[lang="ar"] .bb-label,
+html[lang="ar"] .team-profile-cta {
   font-family: var(--font-ar);
   letter-spacing: 0;
 }
@@ -161,10 +175,15 @@ input {
   margin-inline: auto;
 }
 
+main {
+  overflow-x: clip;
+}
+
 .section {
   position: relative;
   z-index: 2;
   padding: 5.5rem 0;
+  overflow-x: clip;
 }
 
 .section-header {
@@ -1857,10 +1876,15 @@ input {
   width: min(640px, 100%);
   max-height: 88dvh;
   overflow-y: auto;
+  scrollbar-width: none;
   padding: 2.25rem;
   border-color: var(--teal);
   box-shadow: var(--glow-teal-strong), 0 24px 64px rgba(5, 10, 34, 0.95);
   background: rgba(23, 32, 66, 0.92);
+}
+
+.modal-card::-webkit-scrollbar {
+  display: none;
 }
 
 .modal-close {

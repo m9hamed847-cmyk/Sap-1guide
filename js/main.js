@@ -433,7 +433,7 @@
     if (linksWrap) linksWrap.innerHTML = '';
 
     modal.hidden = false;
-    document.getElementById('team-modal-close')?.focus();
+    document.getElementById('team-modal-close')?.focus({ preventScroll: true });
   }
 
   function closeTeamModal() {
@@ -459,7 +459,7 @@
     document.getElementById('lightbox-caption').textContent = caption;
 
     lb.hidden = false;
-    document.getElementById('lightbox-close')?.focus();
+    document.getElementById('lightbox-close')?.focus({ preventScroll: true });
   }
 
   function closeLightbox() {
