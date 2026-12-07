@@ -322,7 +322,7 @@ window.ArchitectureModule = (function () {
 
       const t1 = svgEl('text', {
         x: x + w / 2, y: y + 26, 'text-anchor': 'middle',
-        fill: '#E8F1F5', 'font-family': 'Orbitron, sans-serif', 'font-size': '13.5', 'font-weight': '700'
+        fill: '#E8F1F5', 'font-family': 'Orbitron, sans-serif', 'font-size': '15', 'font-weight': '700'
       }, g);
       t1.textContent = title;
 
@@ -339,7 +339,7 @@ window.ArchitectureModule = (function () {
         }, g);
         const rt = svgEl('text', {
           x: x + w / 2, y: y + 69, 'text-anchor': 'middle',
-          fill: '#5FC1C1', 'font-family': 'Space Grotesk, monospace', 'font-size': '12', 'font-weight': '700'
+          fill: '#5FC1C1', 'font-family': 'Space Grotesk, monospace', 'font-size': '13.5', 'font-weight': '700'
         }, g);
         dom.regTexts[regId] = rt;
       }
