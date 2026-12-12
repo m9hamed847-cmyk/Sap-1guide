@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <pattern id="logisim-grid-cu" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.2" fill="#3D5170" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#050A22"/>
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="#0F1736" stroke="#3D5170" stroke-width="2"/>
+  <rect x="42" y="42" width="716" height="416" rx="10" fill="url(#logisim-grid-cu)"/>
+  <text x="64" y="72" fill="#5FC1C1" font-family="Orbitron, sans-serif" font-size="14" font-weight="700">LOGISIM - CONTROL MATRIX &amp; T1-T6</text>
+
+  <rect x="75" y="130" width="150" height="80" rx="8" fill="#0A1128" stroke="#5FC1C1" stroke-width="2"/>
+  <text x="150" y="166" fill="#E8F1F5" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">OPCODE DECODER</text>
+  <text x="150" y="190" fill="#5FC1C1" font-family="Orbitron, sans-serif" font-size="12" text-anchor="middle">LDA / ADD / SUB</text>
+
+  <rect x="75" y="265" width="150" height="80" rx="8" fill="#0A1128" stroke="#22C55E" stroke-width="2"/>
+  <text x="150" y="300" fill="#E8F1F5" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">RING COUNTER</text>
+  <text x="150" y="324" fill="#22C55E" font-family="Orbitron, sans-serif" font-size="12" text-anchor="middle">T1 T2 T3 T4 T5 T6</text>
+
+  <rect x="310" y="130" width="415" height="215" rx="10" fill="#0A1128" stroke="#5FC1C1" stroke-width="2"/>
+  <text x="517" y="166" fill="#E8F1F5" font-family="Orbitron, sans-serif" font-size="16" font-weight="700" text-anchor="middle">CONTROL MATRIX (12-BIT CON)</text>
+
+  <g font-family="Orbitron, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="335" y="195" width="52" height="34" rx="4" fill="#172042" stroke="#22C55E"/>
+    <text x="361" y="217" fill="#22C55E">Cp</text>
+    <rect x="397" y="195" width="52" height="34" rx="4" fill="#172042" stroke="#3D5170"/>
+    <text x="423" y="217" fill="#94A3B8">Ep</text>
+    <rect x="459" y="195" width="52" height="34" rx="4" fill="#172042" stroke="#3D5170"/>
+    <text x="485" y="217" fill="#94A3B8">Lm</text>
+    <rect x="521" y="195" width="52" height="34" rx="4" fill="#172042" stroke="#22C55E"/>
+    <text x="547" y="217" fill="#22C55E">Ce</text>
+    <rect x="583" y="195" width="52" height="34" rx="4" fill="#172042" stroke="#3D5170"/>
+    <text x="609" y="217" fill="#94A3B8">Li</text>
+    <rect x="645" y="195" width="52" height="34" rx="4" fill="#172042" stroke="#3D5170"/>
+    <text x="671" y="217" fill="#94A3B8">Ei</text>
+
+    <rect x="335" y="250" width="52" height="34" rx="4" fill="#172042" stroke="#22C55E"/>
+    <text x="361" y="272" fill="#22C55E">La</text>
+    <rect x="397" y="250" width="52" height="34" rx="4" fill="#172042" stroke="#3D5170"/>
+    <text x="423" y="272" fill="#94A3B8">Ea</text>
+    <rect x="459" y="250" width="52" height="34" rx="4" fill="#172042" stroke="#3D5170"/>
+    <text x="485" y="272" fill="#94A3B8">Su</text>
+    <rect x="521" y="250" width="52" height="34" rx="4" fill="#172042" stroke="#22C55E"/>
+    <text x="547" y="272" fill="#22C55E">Eu</text>
+    <rect x="583" y="250" width="52" height="34" rx="4" fill="#172042" stroke="#3D5170"/>
+    <text x="609" y="272" fill="#94A3B8">Lb</text>
+    <rect x="645" y="250" width="52" height="34" rx="4" fill="#172042" stroke="#3D5170"/>
+    <text x="671" y="272" fill="#94A3B8">Lo</text>
+  </g>
+
+  <g stroke="#22C55E" stroke-width="2.5" fill="none">
+    <path d="M225 170 H310"/>
+    <path d="M225 305 H310"/>
+  </g>
+</svg>

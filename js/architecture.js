@@ -1,23 +1,9 @@
-/**
- * ============================================================================
- * INTERACTIVE SAP-1 ARCHITECTURE DIAGRAM & MICRO-STEP SIMULATOR
- * ============================================================================
- * Matches the classic Malvino SAP-1 block diagram:
- *   - Center: Vertical 8-bit W-Bus
- *   - Left column (top->bottom): Program Counter (4-bit), Input & MAR (4-bit),
- *     16 x 8 RAM, Instruction Register
- *   - Right column (top->bottom): Accumulator A, Adder/Subtractor, B Register,
- *     Output Register, Binary Display (8 LEDs)
- *   - Bottom-left: Control Unit with Ring Counter (T1-T6) & 12-bit CON word
- * ============================================================================
- */
 window.ArchitectureModule = (function () {
   const SVG_NS = 'http://www.w3.org/2000/svg';
   function isMotionOff() {
     return document.documentElement.classList.contains('reduce-motion');
   }
 
-  // 12-bit CON word definition: [key, label, activeLow]
   const CON_DEFS = [
     { key: 'Cp', label: 'Cp', activeLow: false },
     { key: 'Ep', label: 'Ep', activeLow: false },
@@ -33,7 +19,6 @@ window.ArchitectureModule = (function () {
     { key: 'LO', label: 'LO', activeLow: true }
   ];
 
-  // Block metadata for hover tooltips (EN & AR)
   const BLOCK_INFO = {
     pc: {
       titleEn: 'Program Counter (PC)',
@@ -117,16 +102,15 @@ window.ArchitectureModule = (function () {
     }
   };
 
-  // Sample SAP-1 Program stored in 16x8 RAM
   const INITIAL_RAM = {
-    0x0: 0x19, // LDA 9H (A <- RAM[9] = 10)
-    0x1: 0x2A, // ADD AH (A <- A + RAM[A] = 10 + 5 = 15)
-    0x2: 0x3B, // SUB BH (A <- A - RAM[B] = 15 - 3 = 12)
-    0x3: 0xE0, // OUT    (OUT <- A = 12 = 0b00001100)
-    0x4: 0xF0, // HLT
-    0x9: 0x0A, // 10
-    0xA: 0x05, // 5
-    0xB: 0x03  // 3
+    0x0: 0x19,
+    0x1: 0x2A,
+    0x2: 0x3B,
+    0x3: 0xE0,
+    0x4: 0xF0,
+    0x9: 0x0A,
+    0xA: 0x05,
+    0xB: 0x03
   };
 
   const OPCODE_NAMES = {
@@ -144,7 +128,6 @@ window.ArchitectureModule = (function () {
   let pulseAnimFrame = null;
   let lastEvalResult = null;
 
-  // Machine state
   let state = {
     pc: 0,
     mar: 0,
@@ -153,12 +136,11 @@ window.ArchitectureModule = (function () {
     b: 0,
     alu: 0,
     out: 0,
-    tIndex: 0, // 0..5 => T1..T6
+    tIndex: 0,
     halted: false,
     ram: { ...INITIAL_RAM }
   };
 
-  // References to dynamic SVG elements
   const dom = {
     svg: null,
     blocks: {},
@@ -182,7 +164,6 @@ window.ArchitectureModule = (function () {
     return node;
   }
 
-  /** Helper to draw signal label with crisp SVG overline bar if activeLow */
   function drawSignalLabel(parent, x, y, text, activeLow = false, id = '') {
     const g = svgEl('g', { class: 'signal-label', ...(id ? { id } : {}) }, parent);
     const t = svgEl('text', {
@@ -194,7 +175,7 @@ window.ArchitectureModule = (function () {
     }, g);
     t.textContent = text;
     if (activeLow) {
-      // Draw crisp overline bar above the first character (L, C, or E)
+
       const barWidth = text.length > 1 ? 8 : 11;
       const startX = x - (text.length * 3.3);
       svgEl('line', {
@@ -220,14 +201,12 @@ window.ArchitectureModule = (function () {
     return `<span class="ov">${first}</span>${rest}`;
   }
 
-  /** Build the complete SAP-1 SVG schematic matching the canonical layout */
   function buildSchematicSVG() {
     const svg = document.getElementById('sap1-diagram-svg');
     if (!svg) return;
     dom.svg = svg;
     svg.innerHTML = '';
 
-    // Defs: arrowheads
     const defs = svgEl('defs', {}, svg);
     ['slate', 'teal'].forEach((colorKey) => {
       const marker = svgEl('marker', {
@@ -239,37 +218,30 @@ window.ArchitectureModule = (function () {
       }, defs);
       svgEl('path', {
         d: 'M 0 1.5 L 8.5 5 L 0 8.5 z',
-        fill: colorKey === 'teal' ? '#5FC1C1' : '#3D5170'
+        fill: colorKey === 'teal' ? '#F59E0B' : '#3A3F52'
       }, marker);
     });
 
-    // Subtle background grid inside SVG
     const gridG = svgEl('g', { opacity: '0.18' }, svg);
     for (let x = 40; x < 1120; x += 40) {
-      svgEl('line', { x1: x, y1: 0, x2: x, y2: 790, stroke: '#3D5170', 'stroke-width': '0.6' }, gridG);
+      svgEl('line', { x1: x, y1: 0, x2: x, y2: 790, stroke: '#3A3F52', 'stroke-width': '0.6' }, gridG);
     }
     for (let y = 40; y < 790; y += 40) {
-      svgEl('line', { x1: 0, y1: y, x2: 1120, y2: y, stroke: '#3D5170', 'stroke-width': '0.6' }, gridG);
+      svgEl('line', { x1: 0, y1: y, x2: 1120, y2: y, stroke: '#3A3F52', 'stroke-width': '0.6' }, gridG);
     }
 
-    // ----------------------------------------------------------------------
-    // CENTER: 8-BIT W BUS (thick vertical --teal line)
-    // ----------------------------------------------------------------------
     const wbusG = svgEl('g', {}, svg);
     svgEl('line', { x1: 560, y1: 42, x2: 560, y2: 650, class: 'wbus-core' }, wbusG);
     svgEl('rect', {
       x: 516, y: 12, width: 88, height: 24, rx: 6,
-      fill: '#050A22', stroke: '#5FC1C1', 'stroke-width': '1.6'
+      fill: '#0B0D13', stroke: '#F59E0B', 'stroke-width': '1.6'
     }, wbusG);
     const wLabel = svgEl('text', {
-      x: 560, y: 28, 'text-anchor': 'middle', fill: '#5FC1C1',
+      x: 560, y: 28, 'text-anchor': 'middle', fill: '#F59E0B',
       'font-family': 'Orbitron, sans-serif', 'font-size': '12', 'font-weight': '800'
     }, wbusG);
     wLabel.textContent = 'W BUS (8)';
 
-    // ----------------------------------------------------------------------
-    // BUS & INTER-BLOCK CONNECTIONS + BIT WIDTH LABELS (4, 8)
-    // ----------------------------------------------------------------------
     const connG = svgEl('g', {}, svg);
 
     function addConn(id, d, bitWidth = '', bitPos = null) {
@@ -282,7 +254,7 @@ window.ArchitectureModule = (function () {
       if (bitWidth && bitPos) {
         svgEl('rect', {
           x: bitPos.x - 10, y: bitPos.y - 9, width: 20, height: 18, rx: 4,
-          fill: '#050A22', stroke: '#3D5170', 'stroke-width': '1'
+          fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '1'
         }, connG);
         const bt = svgEl('text', {
           x: bitPos.x, y: bitPos.y + 4, 'text-anchor': 'middle',
@@ -292,7 +264,6 @@ window.ArchitectureModule = (function () {
       }
     }
 
-    // Left column <-> W Bus
     addConn('pc_to_bus', 'M 380 85 H 546', '4', { x: 465, y: 85 });
     addConn('bus_to_mar', 'M 548 195 H 390', '4', { x: 465, y: 195 });
     addConn('mar_to_ram', 'M 250 235 V 268', '4', { x: 266, y: 252 });
@@ -301,7 +272,6 @@ window.ArchitectureModule = (function () {
     addConn('ir_to_bus', 'M 380 462 H 546', '4', { x: 465, y: 462 });
     addConn('ir_to_ctrl', 'M 250 486 V 540', '4', { x: 266, y: 513 });
 
-    // Right column <-> W Bus & vertical ALU paths
     addConn('bus_to_acc', 'M 572 72 H 730', '8', { x: 650, y: 72 });
     addConn('acc_to_bus', 'M 738 102 H 574', '8', { x: 650, y: 102 });
     addConn('acc_to_alu', 'M 860 128 V 184', '8', { x: 878, y: 156 });
@@ -311,9 +281,6 @@ window.ArchitectureModule = (function () {
     addConn('bus_to_out', 'M 572 482 H 730', '8', { x: 650, y: 482 });
     addConn('out_to_disp', 'M 860 524 V 576', '8', { x: 878, y: 550 });
 
-    // ----------------------------------------------------------------------
-    // BLOCK BUILDER HELPER
-    // ----------------------------------------------------------------------
     const blocksG = svgEl('g', {}, svg);
 
     function createBlock(key, x, y, w, h, title, sub, regId = null) {
@@ -322,7 +289,7 @@ window.ArchitectureModule = (function () {
 
       const t1 = svgEl('text', {
         x: x + w / 2, y: y + 26, 'text-anchor': 'middle',
-        fill: '#E8F1F5', 'font-family': 'Orbitron, sans-serif', 'font-size': '15', 'font-weight': '700'
+        fill: '#F4F2EE', 'font-family': 'Orbitron, sans-serif', 'font-size': '15', 'font-weight': '700'
       }, g);
       t1.textContent = title;
 
@@ -335,11 +302,11 @@ window.ArchitectureModule = (function () {
       if (regId) {
         svgEl('rect', {
           x: x + w / 2 - 48, y: y + 54, width: 96, height: 22, rx: 5,
-          fill: '#050A22', stroke: '#3D5170', 'stroke-width': '1.2'
+          fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '1.2'
         }, g);
         const rt = svgEl('text', {
           x: x + w / 2, y: y + 69, 'text-anchor': 'middle',
-          fill: '#5FC1C1', 'font-family': 'Space Grotesk, monospace', 'font-size': '13.5', 'font-weight': '700'
+          fill: '#F59E0B', 'font-family': 'Space Grotesk, monospace', 'font-size': '13.5', 'font-weight': '700'
         }, g);
         dom.regTexts[regId] = rt;
       }
@@ -348,24 +315,21 @@ window.ArchitectureModule = (function () {
       return g;
     }
 
-    // LEFT COLUMN BLOCKS (Top -> Bottom)
     createBlock('pc', 130, 44, 250, 84, 'Program Counter', '4-Bit Address', 'pc');
     createBlock('mar', 130, 152, 250, 84, 'Input and MAR', '4-Bit Memory Address', 'mar');
     createBlock('ram', 130, 274, 250, 84, '16 × 8 RAM', 'Static Memory Array', 'ram');
     createBlock('ir', 130, 402, 250, 84, 'Instruction Register', '4-Bit Opcode | 4-Bit Addr', 'ir');
 
-    // RIGHT COLUMN BLOCKS (Top -> Bottom)
     createBlock('acc', 740, 44, 240, 84, 'Accumulator A', '8-Bit Working Register', 'acc');
     createBlock('alu', 740, 190, 240, 84, 'Adder / Subtractor', '8-Bit ALU (2’s Comp)', 'alu');
     createBlock('breg', 740, 316, 240, 84, 'B Register', '8-Bit Operand Buffer', 'breg');
     createBlock('outreg', 740, 440, 240, 84, 'Output Register', '8-Bit Display Latch', 'outreg');
 
-    // BINARY DISPLAY (Row of 8 LEDs)
     const dispG = svgEl('g', { class: 'sap-block', 'data-block': 'display', tabindex: '0' }, blocksG);
     svgEl('rect', { x: 720, y: 582, width: 280, height: 96, rx: 10, class: 'block-box' }, dispG);
     const dispTitle = svgEl('text', {
       x: 860, y: 608, 'text-anchor': 'middle',
-      fill: '#E8F1F5', 'font-family': 'Orbitron, sans-serif', 'font-size': '13.5', 'font-weight': '700'
+      fill: '#F4F2EE', 'font-family': 'Orbitron, sans-serif', 'font-size': '13.5', 'font-weight': '700'
     }, dispG);
     dispTitle.textContent = 'Binary Display';
 
@@ -374,7 +338,7 @@ window.ArchitectureModule = (function () {
       const lx = 748 + i * 32;
       const led = svgEl('circle', {
         cx: lx, cy: 642, r: 10,
-        fill: '#050A22', stroke: '#3D5170', 'stroke-width': '2'
+        fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '2'
       }, dispG);
       const bitLbl = svgEl('text', {
         x: lx, y: 667, 'text-anchor': 'middle',
@@ -385,22 +349,18 @@ window.ArchitectureModule = (function () {
     }
     dom.blocks.display = dispG;
 
-    // ----------------------------------------------------------------------
-    // BOTTOM-LEFT: CONTROL UNIT (with Ring Counter T1-T6 + CON Word)
-    // ----------------------------------------------------------------------
     const ctrlG = svgEl('g', { class: 'sap-block', 'data-block': 'control', tabindex: '0' }, blocksG);
     svgEl('rect', { x: 60, y: 546, width: 452, height: 214, rx: 12, class: 'block-box' }, ctrlG);
 
     const ctrlTitle = svgEl('text', {
       x: 286, y: 572, 'text-anchor': 'middle',
-      fill: '#E8F1F5', 'font-family': 'Orbitron, sans-serif', 'font-size': '14', 'font-weight': '800'
+      fill: '#F4F2EE', 'font-family': 'Orbitron, sans-serif', 'font-size': '14', 'font-weight': '800'
     }, ctrlG);
     ctrlTitle.textContent = 'Control Unit (Controller–Sequencer)';
 
-    // Ring Counter Sub-Box (T1-T6)
     svgEl('rect', {
       x: 82, y: 588, width: 408, height: 64, rx: 8,
-      fill: '#050A22', stroke: '#3D5170', 'stroke-width': '1.4'
+      fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '1.4'
     }, ctrlG);
     const rcLbl = svgEl('text', {
       x: 96, y: 607, fill: '#9DB1CB',
@@ -413,7 +373,7 @@ window.ArchitectureModule = (function () {
       const tx = 96 + (i - 1) * 64;
       const box = svgEl('rect', {
         x: tx, y: 616, width: 54, height: 26, rx: 6,
-        fill: '#172042', stroke: '#3D5170', 'stroke-width': '1.5'
+        fill: '#161923', stroke: '#3A3F52', 'stroke-width': '1.5'
       }, ctrlG);
       const txt = svgEl('text', {
         x: tx + 27, y: 634, 'text-anchor': 'middle',
@@ -423,13 +383,12 @@ window.ArchitectureModule = (function () {
       dom.tNodes[`T${i}`] = { box, txt };
     }
 
-    // 12-bit CON Word inside Control Unit
     svgEl('rect', {
       x: 82, y: 664, width: 408, height: 80, rx: 8,
-      fill: '#050A22', stroke: '#3D5170', 'stroke-width': '1.4'
+      fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '1.4'
     }, ctrlG);
     const conHeader = svgEl('text', {
-      x: 96, y: 682, fill: '#5FC1C1',
+      x: 96, y: 682, fill: '#F59E0B',
       'font-family': 'Orbitron, sans-serif', 'font-size': '10.5', 'font-weight': '700'
     }, ctrlG);
     conHeader.textContent = 'CON =';
@@ -440,20 +399,17 @@ window.ArchitectureModule = (function () {
       drawSignalLabel(ctrlG, cx, 704, def.label, def.activeLow, `svg-con-lbl-${def.key}`);
       const bitBox = svgEl('rect', {
         x: cx - 11, y: 712, width: 22, height: 22, rx: 4,
-        fill: '#172042', stroke: '#3D5170', 'stroke-width': '1.2'
+        fill: '#161923', stroke: '#3A3F52', 'stroke-width': '1.2'
       }, ctrlG);
       const bitVal = svgEl('text', {
         x: cx, y: 727, 'text-anchor': 'middle',
-        fill: '#E8F1F5', 'font-family': 'Orbitron, sans-serif', 'font-size': '11.5', 'font-weight': '800'
+        fill: '#F4F2EE', 'font-family': 'Orbitron, sans-serif', 'font-size': '11.5', 'font-weight': '800'
       }, ctrlG);
       bitVal.textContent = def.activeLow ? '1' : '0';
       dom.conTexts[def.key] = { bitBox, bitVal };
     });
     dom.blocks.control = ctrlG;
 
-    // ----------------------------------------------------------------------
-    // CONTROL SIGNAL LINES & LABELS ON EACH BLOCK
-    // ----------------------------------------------------------------------
     const sigG = svgEl('g', {}, svg);
 
     function addSig(id, lineCoords, labelPos, text, activeLow = false) {
@@ -466,52 +422,41 @@ window.ArchitectureModule = (function () {
       dom.sigLabels[id] = lbl;
     }
 
-    // Program Counter: Cp, Ep, CLK, CLR (Left edge)
     addSig('Cp', { x1: 92, y1: 60, x2: 130, y2: 60 }, { x: 74, y: 64 }, 'Cp', false);
     addSig('Ep', { x1: 92, y1: 80, x2: 130, y2: 80 }, { x: 74, y: 84 }, 'Ep', false);
     addSig('PC_CLK', { x1: 92, y1: 100, x2: 130, y2: 100 }, { x: 70, y: 104 }, 'CLK', false);
     addSig('PC_CLR', { x1: 92, y1: 118, x2: 130, y2: 118 }, { x: 70, y: 122 }, 'CLR', false);
 
-    // Input & MAR: LM_bar, CLK
     addSig('LM', { x1: 92, y1: 178, x2: 130, y2: 178 }, { x: 72, y: 182 }, 'LM', true);
     addSig('MAR_CLK', { x1: 92, y1: 208, x2: 130, y2: 208 }, { x: 70, y: 212 }, 'CLK', false);
 
-    // 16 x 8 RAM: CE_bar
     addSig('CE', { x1: 92, y1: 316, x2: 130, y2: 316 }, { x: 72, y: 320 }, 'CE', true);
 
-    // Instruction Register: LI_bar, EI_bar, CLK, CLR
     addSig('LI', { x1: 92, y1: 416, x2: 130, y2: 416 }, { x: 72, y: 420 }, 'LI', true);
     addSig('EI', { x1: 92, y1: 436, x2: 130, y2: 436 }, { x: 72, y: 440 }, 'EI', true);
     addSig('IR_CLK', { x1: 92, y1: 456, x2: 130, y2: 456 }, { x: 70, y: 460 }, 'CLK', false);
     addSig('IR_CLR', { x1: 92, y1: 476, x2: 130, y2: 476 }, { x: 70, y: 480 }, 'CLR', false);
 
-    // Accumulator A: LA_bar, EA, CLK (Right edge)
     addSig('LA', { x1: 980, y1: 64, x2: 1020, y2: 64 }, { x: 1040, y: 68 }, 'LA', true);
     addSig('EA', { x1: 980, y1: 86, x2: 1020, y2: 86 }, { x: 1040, y: 90 }, 'EA', false);
     addSig('ACC_CLK', { x1: 980, y1: 108, x2: 1020, y2: 108 }, { x: 1044, y: 112 }, 'CLK', false);
 
-    // Adder/Subtractor: SU, EU
     addSig('SU', { x1: 980, y1: 218, x2: 1020, y2: 218 }, { x: 1040, y: 222 }, 'SU', false);
     addSig('EU', { x1: 980, y1: 246, x2: 1020, y2: 246 }, { x: 1040, y: 250 }, 'EU', false);
 
-    // B Register: LB_bar, CLK
     addSig('LB', { x1: 980, y1: 344, x2: 1020, y2: 344 }, { x: 1040, y: 348 }, 'LB', true);
     addSig('B_CLK', { x1: 980, y1: 372, x2: 1020, y2: 372 }, { x: 1044, y: 376 }, 'CLK', false);
 
-    // Output Register: LO_bar, CLK
     addSig('LO', { x1: 980, y1: 468, x2: 1020, y2: 468 }, { x: 1040, y: 472 }, 'LO', true);
     addSig('OUT_CLK', { x1: 980, y1: 496, x2: 1020, y2: 496 }, { x: 1044, y: 500 }, 'CLK', false);
 
-    // Control Unit CON trunk bus visual
     svgEl('path', {
       d: 'M 512 650 H 532 V 768 H 42 V 60 H 60',
-      fill: 'none', stroke: '#3D5170', 'stroke-width': '1.2', 'stroke-dasharray': '4 4', opacity: '0.6'
+      fill: 'none', stroke: '#3A3F52', 'stroke-width': '1.2', 'stroke-dasharray': '4 4', opacity: '0.6'
     }, sigG);
 
-    // Layer for animated traveling data pulses
     dom.pulseLayer = svgEl('g', { id: 'sap1-pulse-layer' }, svg);
 
-    // Build HTML CON word bar
     const conBar = document.getElementById('con-word-bits');
     if (conBar) {
       conBar.innerHTML = '';
@@ -531,7 +476,6 @@ window.ArchitectureModule = (function () {
     attachBlockTooltips();
   }
 
-  /** Hover & Keyboard Focus Tooltips */
   function attachBlockTooltips() {
     const tooltip = document.getElementById('arch-tooltip');
     const titleEl = document.getElementById('tooltip-title');
@@ -607,14 +551,12 @@ window.ArchitectureModule = (function () {
     });
   }
 
-  /** Compute current CON word, active blocks, and pulse routes for current state */
   function evaluateMicroStep() {
-    const t = state.tIndex + 1; // 1..6
+    const t = state.tIndex + 1;
     const opcode = (state.ir >> 4) & 0xf;
     const operand = state.ir & 0xf;
     const instrName = OPCODE_NAMES[opcode] || 'NOP';
 
-    // Default inactive CON
     const con = {
       Cp: 0, Ep: 0, LM: 1, CE: 1, LI: 1, EI: 1,
       LA: 1, EA: 0, SU: 0, EU: 0, LB: 1, LO: 1
@@ -742,7 +684,6 @@ window.ArchitectureModule = (function () {
     return { t, con, activeBlocks, activeConns, activeSignals, pulseWaypoints, opTextEn, opTextAr };
   }
 
-  /** Animate glowing teal data pulse along W-Bus waypoints */
   function animateBusPulse(waypoints) {
     if (!dom.pulseLayer) return;
     dom.pulseLayer.innerHTML = '';
@@ -754,11 +695,11 @@ window.ArchitectureModule = (function () {
       cx: waypoints[0].x,
       cy: waypoints[0].y,
       r: 7,
-      fill: '#5FC1C1',
-      stroke: '#E8F1F5',
+      fill: '#F59E0B',
+      stroke: '#F4F2EE',
       'stroke-width': '2'
     }, dom.pulseLayer);
-    pulse.style.filter = 'drop-shadow(0 0 10px #5FC1C1)';
+    pulse.style.filter = 'drop-shadow(0 0 10px #F59E0B)';
 
     const segments = [];
     let totalLen = 0;
@@ -796,9 +737,8 @@ window.ArchitectureModule = (function () {
     pulseAnimFrame = requestAnimationFrame(frame);
   }
 
-  /** Render current state onto SVG + HTML status bar + CON bits */
   function renderState(evalResult = null) {
-    // Update register readouts
+
     if (dom.regTexts.pc) dom.regTexts.pc.textContent = `PC: ${hex1(state.pc)}`;
     if (dom.regTexts.mar) dom.regTexts.mar.textContent = `MAR: ${hex1(state.mar)}`;
     if (dom.regTexts.ram) dom.regTexts.ram.textContent = `[${hex1(state.mar)}]=${hex2(state.ram[state.mar] ?? 0)}`;
@@ -809,21 +749,19 @@ window.ArchitectureModule = (function () {
     if (dom.regTexts.breg) dom.regTexts.breg.textContent = `B: ${hex2(state.b)}`;
     if (dom.regTexts.outreg) dom.regTexts.outreg.textContent = `OUT: ${hex2(state.out)}`;
 
-    // Binary Display 8 LEDs
     const binOut = (state.out & 0xff).toString(2).padStart(8, '0');
     dom.displayLeds.forEach((led, idx) => {
       if (binOut[idx] === '1') {
-        led.setAttribute('fill', '#5FC1C1');
-        led.setAttribute('stroke', '#E8F1F5');
-        led.style.filter = 'drop-shadow(0 0 8px #5FC1C1)';
+        led.setAttribute('fill', '#F59E0B');
+        led.setAttribute('stroke', '#F4F2EE');
+        led.style.filter = 'drop-shadow(0 0 8px #F59E0B)';
       } else {
-        led.setAttribute('fill', '#050A22');
-        led.setAttribute('stroke', '#3D5170');
+        led.setAttribute('fill', '#0B0D13');
+        led.setAttribute('stroke', '#3A3F52');
         led.style.filter = 'none';
       }
     });
 
-    // Clear previous active highlights
     Object.values(dom.blocks).forEach((b) => b.classList.remove('is-active'));
     Object.values(dom.busConns).forEach((c) => {
       c.classList.remove('is-active');
@@ -832,13 +770,12 @@ window.ArchitectureModule = (function () {
     Object.values(dom.sigLines).forEach((l) => l.classList.remove('is-active'));
     Object.values(dom.sigLabels).forEach((l) => l.classList.remove('is-active'));
 
-    // Highlight T-state node
     const activeT = `T${state.tIndex + 1}`;
     Object.entries(dom.tNodes).forEach(([k, obj]) => {
       const isCurr = k === activeT;
-      obj.box.setAttribute('stroke', isCurr ? '#5FC1C1' : '#3D5170');
-      obj.box.setAttribute('fill', isCurr ? 'rgba(95, 193, 193, 0.22)' : '#172042');
-      obj.txt.setAttribute('fill', isCurr ? '#5FC1C1' : '#9DB1CB');
+      obj.box.setAttribute('stroke', isCurr ? '#F59E0B' : '#3A3F52');
+      obj.box.setAttribute('fill', isCurr ? 'rgba(245, 158, 11, 0.22)' : '#161923');
+      obj.txt.setAttribute('fill', isCurr ? '#F59E0B' : '#9DB1CB');
     });
 
     const tEl = document.getElementById('sim-tstate');
@@ -848,7 +785,7 @@ window.ArchitectureModule = (function () {
     if (iEl) iEl.textContent = state.ir ? `${opName} ${hex1(state.ir & 0xf)}` : 'READY';
 
     if (!evalResult) {
-      // Idle CON word
+
       CON_DEFS.forEach((def) => updateConBit(def, def.activeLow ? 1 : 0));
       if (oEl) {
         oEl.textContent =
@@ -859,7 +796,6 @@ window.ArchitectureModule = (function () {
       return;
     }
 
-    // Apply active blocks, lines, labels, and CON bits
     evalResult.activeBlocks.forEach((b) => dom.blocks[b]?.classList.add('is-active'));
     evalResult.activeConns.forEach((c) => {
       const node = dom.busConns[c];
@@ -891,9 +827,9 @@ window.ArchitectureModule = (function () {
     const svgObj = dom.conTexts[def.key];
     if (svgObj) {
       svgObj.bitVal.textContent = String(val);
-      svgObj.bitVal.setAttribute('fill', asserted ? '#5FC1C1' : '#E8F1F5');
-      svgObj.bitBox.setAttribute('stroke', asserted ? '#5FC1C1' : '#3D5170');
-      svgObj.bitBox.setAttribute('fill', asserted ? 'rgba(95, 193, 193, 0.2)' : '#172042');
+      svgObj.bitVal.setAttribute('fill', asserted ? '#F59E0B' : '#F4F2EE');
+      svgObj.bitBox.setAttribute('stroke', asserted ? '#F59E0B' : '#3A3F52');
+      svgObj.bitBox.setAttribute('fill', asserted ? 'rgba(245, 158, 11, 0.2)' : '#161923');
     }
     const htmlCell = dom.conBitHtml[def.key];
     if (htmlCell) {
@@ -911,7 +847,6 @@ window.ArchitectureModule = (function () {
     lastEvalResult = res;
     renderState(res);
 
-    // Advance T-state for next click/tick
     state.tIndex = (state.tIndex + 1) % 6;
   }
 
@@ -940,7 +875,7 @@ window.ArchitectureModule = (function () {
     playTimer = setTimeout(() => {
       stepSimulation();
       if (state.halted) {
-        // Pause briefly at HLT then restart loop cleanly
+
         playTimer = setTimeout(() => {
           if (isPlaying) {
             resetSimulation(false);

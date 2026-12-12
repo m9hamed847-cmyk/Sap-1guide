@@ -1,25 +1,3 @@
-/**
- * ============================================================================
- * SAP-1 COMPUTER — EDITABLE SITE CONFIGURATION & BILINGUAL CONTENT
- * ============================================================================
- * Edit TEAM_MEMBERS, GALLERY_ITEMS, PROJECT_STATS, and FOOTER_INFO below
- * to customize names, roles, photos, bios, and project details.
- *
- * COLOR PALETTE (Strict):
- *   --bg-deep: #050A22
- *   --bg-card: #172042
- *   --slate:   #3D5170
- *   --teal:    #5FC1C1
- *   --text:    #E8F1F5
- * ============================================================================
- */
-
-/**
- * Helper to generate a clean PCB-themed SVG placeholder portrait
- * using strictly the project's 4-color palette.
- * Replace `photo` in TEAM_MEMBERS with a relative path like
- * "assets/team/ahmed.jpg" when adding real team photos.
- */
 function createAvatarPlaceholder(initials, circuitSeed = 1) {
   const angle = (circuitSeed * 47) % 360;
   const svg = `
@@ -52,12 +30,17 @@ function createAvatarPlaceholder(initials, circuitSeed = 1) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-/**
- * ----------------------------------------------------------------------------
- * 1. TEAM MEMBERS (Easy-to-edit array)
- * Fields: { name, role, photo, bio, ...optional AR translations & links }
- * ----------------------------------------------------------------------------
- */
+const SUPERVISOR = {
+  id: 'supervisor',
+  name: 'Assis. Prof. Dr. Elmahdy Maree',
+  nameAr: 'أ.م.د. المهدي مرعي',
+  role: 'Project Supervisor',
+  roleAr: 'مشرف المشروع',
+  photo: 'assets/team/elmahdy-maree.jpg',
+  bio: 'Project supervisor guiding the SAP-1 8-bit breadboard computer design, architecture, and hardware verification.',
+  bioAr: 'المشرف على مشروع حاسوب SAP-1 ذو الـ 8 بت، والموجّه لتصميم البنية والتحقق من الهاردوير.'
+};
+
 const TEAM_MEMBERS = [
   {
     id: 'member-1',
@@ -201,11 +184,6 @@ const TEAM_MEMBERS = [
   }
 ];
 
-/**
- * ----------------------------------------------------------------------------
- * 2. PROJECT STATS (Animated Counters in About Section)
- * ----------------------------------------------------------------------------
- */
 const PROJECT_STATS = [
   {
     id: 'bits',
@@ -241,15 +219,10 @@ const PROJECT_STATS = [
   }
 ];
 
-/**
- * ----------------------------------------------------------------------------
- * 3. GALLERY ITEMS (Breadboard Build Photos)
- * ----------------------------------------------------------------------------
- */
 const GALLERY_ITEMS = [
   {
     id: 'gal-1',
-    src: 'assets/gallery/build-overview.svg',
+    src: 'assets/gallery/full-sap1.jpg',
     titleEn: 'Full SAP-1 Breadboard Layout',
     titleAr: 'التصميم الكامل لحاسوب SAP-1 على ألواح التجارب',
     captionEn: 'Complete 8-bit breadboard computer interconnecting Program Counter, MAR, 16×8 RAM, ALU, and Control Unit.',
@@ -259,41 +232,25 @@ const GALLERY_ITEMS = [
   },
   {
     id: 'gal-2',
-    src: 'assets/gallery/bus-wiring.svg',
-    titleEn: '8-Bit W-Bus & Jumper Routing',
-    titleAr: 'ناقل البيانات 8-بت وتوجيه الأسلاك',
-    captionEn: 'Color-coded solid-core jumper wires routing the central 8-bit tri-state W-Bus across breadboard rails.',
-    captionAr: 'أسلاك نحاسية صلبة موجهة بدقة لتشكيل ناقل البيانات المركزي W-Bus بين الوحدات.',
-    tagEn: 'W-BUS ROUTING',
-    tagAr: 'ناقل البيانات'
-  },
-  {
-    id: 'gal-3',
-    src: 'assets/gallery/alu-register.svg',
-    titleEn: 'ALU, Accumulator & Binary Display',
-    titleAr: 'وحدة الحساب والمراكم وشاشة العرض الثنائية',
-    captionEn: '74LS283 8-bit adder/subtractor paired with Accumulator A, B Register, and 8-LED output indicator bank.',
-    captionAr: 'دائرة الجمع والطرح 74LS283 متصلة بالمراكم A ومسجل B ومصفوفة 8 مصابيح LED لعرض الناتج.',
-    tagEn: 'ALU & OUTPUT',
-    tagAr: 'الحساب والإخراج'
-  },
-  {
-    id: 'gal-4',
-    src: 'assets/gallery/clock-control.svg',
-    titleEn: '555 Clock & T1–T6 Ring Counter',
-    titleAr: 'ساعة 555 وعداد الحلقات T1–T6',
-    captionEn: 'Variable-speed 555 timer clock with manual single-step mode driving the T1–T6 instruction cycle sequencer.',
-    captionAr: 'دائرة ساعة بمؤقت 555 مع وضع الخطوة اليدوية لتشغيل متسلسل دورة الجلب والتنفيذ T1–T6.',
-    tagEn: 'CLOCK & CONTROL',
-    tagAr: 'الساعة والتحكم'
+    src: 'assets/gallery/logisim-full.png',
+    titleEn: 'Logisim Full SAP-1 Simulation',
+    titleAr: 'محاكاة حاسوب SAP-1 الكاملة على Logisim',
+    captionEn: 'Complete 8-bit SAP-1 CPU schematic modeled and verified in Logisim prior to breadboard assembly.',
+    captionAr: 'المخطط الكامل لحاسوب SAP-1 ذو الـ 8 بت تمت محاكاته والتحقق منه على برنامج Logisim قبل التنفيذ العملي.',
+    tagEn: 'LOGISIM SCHEMATIC',
+    tagAr: 'مخطط Logisim'
   }
 ];
 
-/**
- * ----------------------------------------------------------------------------
- * 4. FOOTER & COURSE METADATA
- * ----------------------------------------------------------------------------
- */
+const GALLERY_VIDEO = {
+  src: 'assets/gallery/video sap 1.mp4',
+  poster: '',
+  titleEn: 'Our Journey Building the Project',
+  titleAr: 'رحلتنا أثناء بناء المشروع',
+  captionEn: 'Highlights from our journey building and testing the SAP-1 8-bit breadboard computer.',
+  captionAr: 'لقطات من رحلتنا أثناء تصميم وتجميع واختبار حاسوب SAP-1 على ألواح التجارب.'
+};
+
 const FOOTER_INFO = {
   teamNameEn: 'SAP-1 Hardware Engineering Team',
   teamNameAr: 'فريق هندسة عتاد SAP-1',
@@ -307,11 +264,6 @@ const FOOTER_INFO = {
   linkedin: 'https://www.linkedin.com/in/mohamed-osama-3ab87b2a1?utm_source=share_via&utm_content=profile&utm_medium=member_android'
 };
 
-/**
- * ----------------------------------------------------------------------------
- * 5. FULL BILINGUAL DICTIONARY (EN / AR)
- * ----------------------------------------------------------------------------
- */
 const TRANSLATIONS = {
   en: {
     bootInit: 'INITIALIZING SAP-1 HARDWARE INTERFACE',
@@ -343,7 +295,7 @@ const TRANSLATIONS = {
     heroBoardLabel: 'LIVE BREADBOARD PREVIEW',
     heroBoardCounter: 'BINARY CLK',
 
-    aboutTag: '02 // OVERVIEW',
+    aboutTag: '02 - OVERVIEW',
     aboutTitle: 'About the Project',
     aboutSubtitle:
       'From Boolean logic gates to a programmable 8-bit stored-program machine—engineered on breadboards to expose every wire, clock edge, and control signal.',
@@ -365,7 +317,7 @@ const TRANSLATIONS = {
       }
     ],
 
-    archTag: '03 // BLOCK DIAGRAM & SIMULATOR',
+    archTag: '03 - BLOCK DIAGRAM & SIMULATOR',
     archTitle: 'SAP-1 Architecture',
     archSubtitle:
       'Interactive schematic matching the classic SAP-1 block diagram. Press Play to watch the Ring Counter step from T1 to T6, flip the 12-bit CON word, and pulse data across the 8-bit W-Bus.',
@@ -381,7 +333,7 @@ const TRANSLATIONS = {
     archMobileHint: 'Scroll horizontally to inspect the full SAP-1 schematic →',
     archTooltipHint: 'Hover any block to inspect its role & control signals',
 
-    hwTag: '04 // PHYSICAL BUILD',
+    hwTag: '04 - PHYSICAL BUILD',
     hwTitle: 'Hardware & Components',
     hwSubtitle:
       'Every subsystem is assembled from discrete electronic components—no microcontrollers, no FPGAs, only pure TTL digital logic.',
@@ -430,19 +382,20 @@ const TRANSLATIONS = {
       }
     ],
 
-    teamTag: '01 // ENGINEERS',
+    supervisorTag: 'SUPERVISION',
+    supervisorTitle: 'Project Supervisor',
+    teamTag: '01 - ENGINEERS',
     teamTitle: 'Meet the Team',
     teamSubtitle:
       'The engineering students behind the schematic design, breadboard assembly, and hardware verification. Click any card for full details.',
     teamViewBio: 'View Profile',
 
-    galTag: '05 // HARDWARE GALLERY',
+    galTag: '05 - HARDWARE GALLERY',
     galTitle: 'Build Gallery',
     galSubtitle:
       'Close-up views of the wired breadboards, 8-bit W-Bus, ALU module, and clock sequencer. Click any photo to expand.',
     galZoom: 'Inspect Photo',
 
-    footerPower: 'POWER ON // 5.00V DC',
     footerRights: 'Built with TTL Logic & Precision Wiring.'
   },
 
@@ -476,7 +429,7 @@ const TRANSLATIONS = {
     heroBoardLabel: 'معاينة لوح التجارب المباشرة',
     heroBoardCounter: 'ساعة ثنائية',
 
-    aboutTag: '02 // نظرة عامة',
+    aboutTag: '02 - نظرة عامة',
     aboutTitle: 'عن المشروع',
     aboutSubtitle:
       'من البوابات المنطقية الأساسية إلى آلة قابلة للبرمجة بنظام البرنامج المخزن 8-بت — مصمم على ألواح التجارب لإظهار كل سلك ونبضة ساعة وإشارة تحكم.',
@@ -498,7 +451,7 @@ const TRANSLATIONS = {
       }
     ],
 
-    archTag: '03 // المخطط الكتلي والمحاكي',
+    archTag: '03 - المخطط الكتلي والمحاكي',
     archTitle: 'معمارية SAP-1',
     archSubtitle:
       'مخطط تفاعلي مطابق تماماً للمخطط الكتلي القياسي لحاسوب SAP-1. اضغط تشغيل لمتابعة عداد الحلقات من T1 إلى T6 وتغير بتات كلمة التحكم CON ونبضات البيانات على ناقل W-Bus.',
@@ -514,7 +467,7 @@ const TRANSLATIONS = {
     archMobileHint: 'مرّر أفقياً لاستعراض المخطط الكامل ←',
     archTooltipHint: 'مرّر المؤشر فوق أي وحدة لمعرفة وظيفتها وإشارات التحكم الخاصة بها',
 
-    hwTag: '04 // البناء الفيزيائي',
+    hwTag: '04 - البناء الفيزيائي',
     hwTitle: 'المكونات والعتاد',
     hwSubtitle:
       'تم تجميع كل وحدة فرعية من مكونات إلكترونية منفصلة — دون متحكمات دقيقة أو FPGAs، فقط منطق TTL الرقمي الخالص.',
@@ -563,19 +516,20 @@ const TRANSLATIONS = {
       }
     ],
 
-    teamTag: '01 // المهندسون',
+    supervisorTag: 'الإشراف الأكاديمي',
+    supervisorTitle: 'مشرف المشروع',
+    teamTag: '01 - المهندسون',
     teamTitle: 'فريق العمل',
     teamSubtitle:
       'طلاب الهندسة المسؤولون عن تصميم المخطط وبناء ألواح التجارب والتحقق من عمل العتاد. اضغط على أي بطاقة لعرض التفاصيل.',
     teamViewBio: 'عرض الملف',
 
-    galTag: '05 // معرض البناء',
+    galTag: '05 - معرض البناء',
     galTitle: 'معرض الصور',
     galSubtitle:
       'لقطات مقربة لألواح التجارب الموصّلة، وناقل W-Bus، ووحدة الحساب والمنطق، ومتسلسل الساعة. اضغط على أي صورة للتكبير.',
     galZoom: 'تكبير الصورة',
 
-    footerPower: 'التشغيل نشط // 5.00V DC',
     footerRights: 'صُمم بمنطق TTL وتوصيل هندسي دقيق.'
   }
 };

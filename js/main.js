@@ -1,17 +1,3 @@
-/**
- * ============================================================================
- * SAP-1 WEBSITE MAIN ORCHESTRATOR
- * ============================================================================
- * Handles:
- *   - Boot-up intro overlay
- *   - Bilingual EN / AR + RTL layout switching
- *   - Dynamic rendering of Stats, About, Hardware, Team, Gallery, Footer
- *   - Shrinking Navbar + Active section indicator + Mobile drawer
- *   - GSAP ScrollTrigger reveals (with IntersectionObserver fallback)
- *   - Animated counters, 3D Team card tilt, Team Modal & Gallery Lightbox
- *   - Custom glowing cursor trail (non-touch only) & button ripple effects
- * ============================================================================
- */
 (function () {
   function isMotionOff() {
     return document.documentElement.classList.contains('reduce-motion');
@@ -20,9 +6,6 @@
   let currentLang = 'en';
   let currentLightboxIdx = 0;
 
-  /* --------------------------------------------------------------------------
-   * 1. HARDWARE COMPONENT SVG ILLUSTRATIONS (Strict 4-Color Palette)
-   * -------------------------------------------------------------------------- */
   function getHardwareSVG(id) {
     switch (id) {
       case 'breadboards':
@@ -111,9 +94,6 @@
     }
   }
 
-  /* --------------------------------------------------------------------------
-   * 2. BOOT SCREEN SEQUENCE
-   * -------------------------------------------------------------------------- */
   function initBootScreen() {
     const bootEl = document.getElementById('boot-screen');
     const logList = document.getElementById('boot-log-list');
@@ -170,9 +150,6 @@
     }, 150);
   }
 
-  /* --------------------------------------------------------------------------
-   * 3. RENDER DYNAMIC SECTIONS (Stats, About, Hardware, Team, Gallery, Footer)
-   * -------------------------------------------------------------------------- */
   function renderStats() {
     const grid = document.getElementById('stats-grid');
     if (!grid) return;
@@ -228,40 +205,55 @@
     });
   }
 
+  function createPersonCard(person, viewLabel) {
+    const name = currentLang === 'ar' && person.nameAr ? person.nameAr : person.name;
+    const role = currentLang === 'ar' && person.roleAr ? person.roleAr : person.role;
+
+    const card = document.createElement('article');
+    card.className = 'team-card glass-card reveal-item';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `${name} — ${role}`);
+
+    card.innerHTML = `
+      <div class="avatar-ring-wrap">
+        <div class="neon-ring" aria-hidden="true"></div>
+        <img src="${person.photo}" alt="${name}" class="team-avatar" loading="lazy" />
+      </div>
+      <h3 class="team-name">${name}</h3>
+      <p class="team-role">${role}</p>
+      <span class="team-profile-cta">${viewLabel} &rarr;</span>
+    `;
+
+    card.addEventListener('click', () => openTeamModal(person));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openTeamModal(person);
+      }
+    });
+
+    return card;
+  }
+
   function renderTeam() {
+    const supervisorWrap = document.getElementById('supervisor-wrap');
     const grid = document.getElementById('team-grid');
     if (!grid) return;
-    grid.innerHTML = '';
 
     const viewLabel = TRANSLATIONS[currentLang].teamViewBio;
 
+    if (supervisorWrap) {
+      supervisorWrap.innerHTML = '';
+      if (typeof SUPERVISOR !== 'undefined' && SUPERVISOR) {
+        supervisorWrap.appendChild(createPersonCard(SUPERVISOR, viewLabel));
+      }
+    }
+
+    grid.innerHTML = '';
+
     TEAM_MEMBERS.forEach((member) => {
-      const name = currentLang === 'ar' && member.nameAr ? member.nameAr : member.name;
-      const role = currentLang === 'ar' && member.roleAr ? member.roleAr : member.role;
-
-      const card = document.createElement('article');
-      card.className = 'team-card glass-card reveal-item';
-      card.tabIndex = 0;
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `${name} — ${role}`);
-
-      card.innerHTML = `
-        <div class="avatar-ring-wrap">
-          <div class="neon-ring" aria-hidden="true"></div>
-          <img src="${member.photo}" alt="${name}" class="team-avatar" loading="lazy" />
-        </div>
-        <h3 class="team-name">${name}</h3>
-        <p class="team-role">${role}</p>
-        <span class="team-profile-cta">${viewLabel} &rarr;</span>
-      `;
-
-      card.addEventListener('click', () => openTeamModal(member));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openTeamModal(member);
-        }
-      });
+      const card = createPersonCard(member, viewLabel);
 
       attachTilt3D(card);
       grid.appendChild(card);
@@ -310,6 +302,41 @@
 
       grid.appendChild(card);
     });
+
+    const videoWrap = document.getElementById('gallery-video-wrap');
+    if (videoWrap && typeof GALLERY_VIDEO !== 'undefined' && GALLERY_VIDEO) {
+      const vTitle = currentLang === 'ar' ? GALLERY_VIDEO.titleAr : GALLERY_VIDEO.titleEn;
+      const vCaption = currentLang === 'ar' ? GALLERY_VIDEO.captionAr : GALLERY_VIDEO.captionEn;
+      const vSrc = (GALLERY_VIDEO.src || '').trim();
+      const isEmbed = /^https?:\/\/(www\.)?(youtube\.com|youtu\.be|drive\.google\.com|vimeo\.com)/i.test(vSrc);
+
+      let mediaHtml = '';
+      if (vSrc && isEmbed) {
+        mediaHtml = `<iframe class="gallery-video-frame" src="${vSrc}" title="${vTitle}" allowfullscreen loading="lazy"></iframe>`;
+      } else if (vSrc) {
+        mediaHtml = `<video class="gallery-video-player" controls preload="metadata" ${GALLERY_VIDEO.poster ? `poster="${GALLERY_VIDEO.poster}"` : ''}><source src="${vSrc}" /></video>`;
+      } else {
+        const placeholderText = currentLang === 'ar'
+          ? 'مكان مخصص للفيديو — أضف رابط أو مسار الفيديو في GALLERY_VIDEO.src داخل js/config.js'
+          : 'Video Slot — Add your video file path or embed URL in GALLERY_VIDEO.src inside js/config.js';
+        mediaHtml = `
+          <div class="gallery-video-placeholder">
+            <span class="video-play-icon" aria-hidden="true">&#9654;</span>
+            <p>${placeholderText}</p>
+          </div>
+        `;
+      }
+
+      videoWrap.innerHTML = `
+        <article class="gallery-video-card glass-card reveal-item">
+          <div class="gallery-video-stage">${mediaHtml}</div>
+          <div class="gallery-meta">
+            <h3>${vTitle}</h3>
+            <p>${vCaption}</p>
+          </div>
+        </article>
+      `;
+    }
   }
 
   function renderFooter() {
@@ -333,16 +360,12 @@
     }
   }
 
-  /* --------------------------------------------------------------------------
-   * 4. LANGUAGE & RTL SWITCHER
-   * -------------------------------------------------------------------------- */
   function applyLanguage(lang) {
     currentLang = lang;
     const isAr = lang === 'ar';
     document.documentElement.lang = isAr ? 'ar' : 'en';
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
 
-    // Update static text nodes
     const dict = TRANSLATIONS[lang];
     document.querySelectorAll('[data-i18n]').forEach((node) => {
       const key = node.getAttribute('data-i18n');
@@ -375,9 +398,6 @@
     setupScrollReveals();
   }
 
-  /* --------------------------------------------------------------------------
-   * 5. 3D CARD TILT & BUTTON RIPPLE
-   * -------------------------------------------------------------------------- */
   function attachTilt3D(card) {
     if (isTouchDevice) return;
 
@@ -412,9 +432,6 @@
     });
   }
 
-  /* --------------------------------------------------------------------------
-   * 6. TEAM MODAL & GALLERY LIGHTBOX
-   * -------------------------------------------------------------------------- */
   function openTeamModal(member) {
     const modal = document.getElementById('team-modal');
     if (!modal) return;
@@ -494,9 +511,6 @@
     });
   }
 
-  /* --------------------------------------------------------------------------
-   * 7. NAVBAR SCROLL SHRINK, ACTIVE SECTION TRACKING & MOBILE MENU
-   * -------------------------------------------------------------------------- */
   function initNavbar() {
     const navbar = document.getElementById('navbar');
     const menuBtn = document.getElementById('mobile-menu-btn');
@@ -519,7 +533,6 @@
       });
     });
 
-    // Active section indicator via IntersectionObserver
     const sections = document.querySelectorAll('main section[id]');
     const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
 
@@ -539,9 +552,6 @@
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  /* --------------------------------------------------------------------------
-   * 8. SCROLL REVEALS & ANIMATED COUNTERS (GSAP + FALLBACK)
-   * -------------------------------------------------------------------------- */
   function animateCounter(node) {
     if (node.dataset.counted === 'true') return;
     node.dataset.counted = 'true';
@@ -623,9 +633,6 @@
     });
   }
 
-  /* --------------------------------------------------------------------------
-   * 9. CUSTOM GLOWING CURSOR TRAIL (Desktop Only)
-   * -------------------------------------------------------------------------- */
   function initCursorTrail() {
     if (isTouchDevice) return;
     const glow = document.getElementById('cursor-glow');
@@ -671,9 +678,6 @@
     requestAnimationFrame(follow);
   }
 
-  /* --------------------------------------------------------------------------
-   * 10. INITIALIZATION
-   * -------------------------------------------------------------------------- */
   document.addEventListener('DOMContentLoaded', () => {
     initBootScreen();
     initNavbar();

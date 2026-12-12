@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <pattern id="logisim-grid-dp" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.2" fill="#3D5170" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#050A22"/>
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="#0F1736" stroke="#3D5170" stroke-width="2"/>
+  <rect x="42" y="42" width="716" height="416" rx="10" fill="url(#logisim-grid-dp)"/>
+  <text x="64" y="72" fill="#5FC1C1" font-family="Orbitron, sans-serif" font-size="14" font-weight="700">LOGISIM - ALU &amp; ACCUMULATOR DATAPATH</text>
+
+  <rect x="95" y="130" width="180" height="90" rx="8" fill="#0A1128" stroke="#5FC1C1" stroke-width="2"/>
+  <text x="185" y="168" fill="#E8F1F5" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">ACCUMULATOR A</text>
+  <text x="185" y="195" fill="#22C55E" font-family="Orbitron, sans-serif" font-size="14" text-anchor="middle">0001 0100</text>
+
+  <rect x="95" y="280" width="180" height="90" rx="8" fill="#0A1128" stroke="#5FC1C1" stroke-width="2"/>
+  <text x="185" y="318" fill="#E8F1F5" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">B REGISTER</text>
+  <text x="185" y="345" fill="#22C55E" font-family="Orbitron, sans-serif" font-size="14" text-anchor="middle">0000 0110</text>
+
+  <polygon points="370,150 510,205 510,295 370,350 370,275 405,250 370,225" fill="#0A1128" stroke="#22C55E" stroke-width="2.5"/>
+  <text x="448" y="255" fill="#E8F1F5" font-family="Orbitron, sans-serif" font-size="16" font-weight="700" text-anchor="middle">ALU</text>
+
+  <rect x="570" y="205" width="145" height="90" rx="8" fill="#0A1128" stroke="#22C55E" stroke-width="2"/>
+  <text x="642" y="242" fill="#E8F1F5" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">W-BUS PROBE</text>
+  <text x="642" y="272" fill="#22C55E" font-family="Orbitron, sans-serif" font-size="15" font-weight="700" text-anchor="middle">0001 1010</text>
+
+  <g stroke="#22C55E" stroke-width="3" fill="none">
+    <path d="M275 175 H370"/>
+    <path d="M275 325 H370"/>
+    <path d="M510 250 H570"/>
+  </g>
+  <text x="322" y="165" fill="#5FC1C1" font-family="Space Grotesk, sans-serif" font-size="11" text-anchor="middle">8-bit</text>
+  <text x="322" y="315" fill="#5FC1C1" font-family="Space Grotesk, sans-serif" font-size="11" text-anchor="middle">8-bit</text>
+  <text x="540" y="240" fill="#5FC1C1" font-family="Space Grotesk, sans-serif" font-size="11" text-anchor="middle">Eu</text>
+</svg>

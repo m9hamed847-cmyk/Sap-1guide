@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#050A22" />
+  <meta name="theme-color" content="#0B0D13" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sap-1" />
   <meta property="og:title" content="Sap-1" />
   <title>Sap-1</title>
-  <link rel="icon" type="image/svg+xml" href="assets/sap1-icon.svg" />
-  <link rel="apple-touch-icon" href="assets/sap1-icon.svg" />
+  <link rel="icon" type="image/png" href="assets/sap1-icon.png" />
+  <link rel="apple-touch-icon" href="assets/sap1-icon.png" />
   <meta name="description" content="University engineering project showcasing an 8-bit SAP-1 (Simple-As-Possible) computer built on solderless breadboards with TTL 74LS ICs, jumper wires, resistors, and LEDs." />
 
-  <!-- Google Fonts: Orbitron & Space Grotesk (Display), Inter (Body), Cairo & Tajawal (Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -20,22 +19,19 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Skip to main content for keyboard accessibility -->
+
   <a href="#hero" class="skip-link">Skip to content</a>
 
-  <!-- Custom Glowing Cursor Trail (Desktop non-touch only) -->
   <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
   <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
 
-  <!-- Full-Screen Animated PCB Canvas Background -->
   <canvas id="pcb-canvas" class="pcb-canvas" aria-hidden="true"></canvas>
 
-  <!-- Boot-Up Intro Screen -->
   <div id="boot-screen" class="boot-screen" role="dialog" aria-modal="true" aria-label="System boot sequence">
     <div class="boot-panel glass-card">
       <div class="boot-header">
         <span class="boot-led" aria-hidden="true"></span>
-        <span class="boot-chip-id">SAP-1 // TTL-8BIT</span>
+        <span class="boot-chip-id">SAP-1 - TTL-8BIT</span>
       </div>
       <h2 class="boot-title" data-i18n="bootInit">INITIALIZING SAP-1 HARDWARE INTERFACE</h2>
       <ul id="boot-log-list" class="boot-logs" aria-live="polite"></ul>
@@ -49,13 +45,11 @@
     </div>
   </div>
 
-  <!-- Sticky Navigation Bar -->
   <header id="navbar" class="navbar">
     <div class="container nav-inner">
       <a href="#hero" class="nav-brand" aria-label="SAP-1 Home">
         <span class="brand-led" aria-hidden="true"></span>
         <span class="brand-text" data-i18n="navLogo">SAP-1</span>
-        <span class="brand-sub">8-BIT</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
@@ -81,7 +75,6 @@
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
     <div id="mobile-drawer" class="mobile-drawer" hidden>
       <a href="#team" class="mobile-nav-link" data-section="team" data-i18n="navTeam">Team</a>
       <a href="#about" class="mobile-nav-link" data-section="about" data-i18n="navAbout">About</a>
@@ -92,9 +85,7 @@
   </header>
 
   <main>
-    <!-- =================================================================== -->
-    <!-- 1. HERO SECTION                                                     -->
-    <!-- =================================================================== -->
+
     <section id="hero" class="hero-section">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -123,7 +114,6 @@
           </div>
         </div>
 
-        <!-- Animated SVG Breadboard Preview -->
         <div class="hero-visual reveal-item">
           <div class="breadboard-frame glass-card">
             <div class="breadboard-topbar">
@@ -139,7 +129,6 @@
       </div>
     </section>
 
-    <!-- Circuit Trace Section Divider -->
     <div class="circuit-divider" aria-hidden="true">
       <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
         <path class="trace-path" d="M0 22 H420 L442 8 H758 L780 22 H1200" />
@@ -151,13 +140,21 @@
       </svg>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- 1B. TEAM (FIRST SECTION AFTER HERO)                                 -->
-    <!-- =================================================================== -->
+    <section id="supervisor" class="section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-tag" data-i18n="supervisorTag">SUPERVISION</span>
+          <h2 class="section-title" data-i18n="supervisorTitle">Project Supervisor</h2>
+        </div>
+
+        <div id="supervisor-wrap" class="supervisor-wrap"></div>
+      </div>
+    </section>
+
     <section id="team" class="section">
       <div class="container">
         <div class="section-header reveal-item">
-          <span class="section-tag" data-i18n="teamTag">01 // ENGINEERS</span>
+          <span class="section-tag" data-i18n="teamTag">01 - ENGINEERS</span>
           <h2 class="section-title" data-i18n="teamTitle">Meet the Team</h2>
           <p class="section-subtitle" data-i18n="teamSubtitle">
             The engineering students behind the schematic design, breadboard assembly, and hardware verification. Click any card for full details.
@@ -179,23 +176,18 @@
       </svg>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- 2. ABOUT THE PROJECT                                                -->
-    <!-- =================================================================== -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-header reveal-item">
-          <span class="section-tag" data-i18n="aboutTag">02 // OVERVIEW</span>
+          <span class="section-tag" data-i18n="aboutTag">02 - OVERVIEW</span>
           <h2 class="section-title" data-i18n="aboutTitle">About the Project</h2>
           <p class="section-subtitle" data-i18n="aboutSubtitle">
             From Boolean logic gates to a programmable 8-bit stored-program machine—engineered on breadboards to expose every wire, clock edge, and control signal.
           </p>
         </div>
 
-        <!-- Animated Counters Grid -->
         <div id="stats-grid" class="stats-grid"></div>
 
-        <!-- Feature Highlight Cards -->
         <div id="about-cards-grid" class="about-cards-grid"></div>
       </div>
     </section>
@@ -210,13 +202,10 @@
       </svg>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- 3. ARCHITECTURE (EXACT SAP-1 INTERACTIVE SVG DIAGRAM)               -->
-    <!-- =================================================================== -->
     <section id="architecture" class="section">
       <div class="container">
         <div class="section-header reveal-item">
-          <span class="section-tag" data-i18n="archTag">03 // BLOCK DIAGRAM &amp; SIMULATOR</span>
+          <span class="section-tag" data-i18n="archTag">03 - BLOCK DIAGRAM &amp; SIMULATOR</span>
           <h2 class="section-title" data-i18n="archTitle">SAP-1 Architecture</h2>
           <p class="section-subtitle" data-i18n="archSubtitle">
             Interactive schematic matching the classic SAP-1 block diagram. Press Play to watch the Ring Counter step from T1 to T6, flip the 12-bit CON word, and pulse data across the 8-bit W-Bus.
@@ -224,7 +213,7 @@
         </div>
 
         <div class="arch-workspace glass-card reveal-item">
-          <!-- Simulator Controls Bar -->
+
           <div class="arch-toolbar">
             <div class="arch-controls">
               <button id="arch-play-btn" class="btn btn-primary btn-sm ripple-btn" type="button">
@@ -235,19 +224,12 @@
               <button id="arch-reset-btn" class="btn btn-ghost btn-sm ripple-btn" type="button" data-i18n="archReset">Reset</button>
             </div>
 
-            <div class="arch-speed-wrap">
-              <label for="arch-speed-slider" data-i18n="archSpeed">Speed</label>
-              <input id="arch-speed-slider" type="range" min="0.5" max="3" step="0.25" value="1" />
-              <span id="arch-speed-value" class="speed-badge" dir="ltr">1.0x</span>
-            </div>
-
             <div class="arch-program-wrap">
               <span class="program-label" data-i18n="archProgramLabel">Demo Program:</span>
               <code class="program-code" dir="ltr">LDA 9H → ADD AH → SUB BH → OUT → HLT</code>
             </div>
           </div>
 
-          <!-- Live Micro-Step Status Strip -->
           <div class="arch-status-strip">
             <div class="status-pill">
               <span class="status-k" data-i18n="archStateLabel">T-State</span>
@@ -263,13 +245,11 @@
             </div>
           </div>
 
-          <!-- Mobile Horizontal Scroll Hint -->
           <div class="arch-hints">
             <span class="mobile-scroll-hint" data-i18n="archMobileHint">Scroll horizontally to inspect the full SAP-1 schematic →</span>
             <span class="tooltip-hint" data-i18n="archTooltipHint">Hover any block to inspect its role &amp; control signals</span>
           </div>
 
-          <!-- Interactive SVG Diagram Container -->
           <div class="arch-diagram-wrap">
             <div class="arch-svg-scroll" dir="ltr">
               <div class="arch-svg-stage">
@@ -277,7 +257,6 @@
               </div>
             </div>
 
-            <!-- Floating Tooltip on Block Hover / Tap -->
             <div id="arch-tooltip" class="arch-tooltip glass-card" role="tooltip" hidden>
               <div class="tooltip-head">
                 <h4 id="tooltip-title"></h4>
@@ -286,12 +265,6 @@
               <p id="tooltip-desc"></p>
               <div id="tooltip-signals" class="tooltip-signals" dir="ltr"></div>
             </div>
-          </div>
-
-          <!-- Interactive 12-Bit CON Word Readout Bar (HTML mirrored with SVG for razor-sharp overlines) -->
-          <div class="con-word-bar" dir="ltr">
-            <div class="con-word-title">CON WORD (12-BIT)</div>
-            <div id="con-word-bits" class="con-word-bits"></div>
           </div>
         </div>
       </div>
@@ -307,13 +280,10 @@
       </svg>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- 4. HARDWARE / COMPONENTS                                            -->
-    <!-- =================================================================== -->
     <section id="hardware" class="section">
       <div class="container">
         <div class="section-header reveal-item">
-          <span class="section-tag" data-i18n="hwTag">04 // PHYSICAL BUILD</span>
+          <span class="section-tag" data-i18n="hwTag">04 - PHYSICAL BUILD</span>
           <h2 class="section-title" data-i18n="hwTitle">Hardware &amp; Components</h2>
           <p class="section-subtitle" data-i18n="hwSubtitle">
             Every subsystem is assembled from discrete electronic components—no microcontrollers, no FPGAs, only pure TTL digital logic.
@@ -334,13 +304,10 @@
       </svg>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- 6. GALLERY                                                          -->
-    <!-- =================================================================== -->
     <section id="gallery" class="section">
       <div class="container">
         <div class="section-header reveal-item">
-          <span class="section-tag" data-i18n="galTag">05 // HARDWARE GALLERY</span>
+          <span class="section-tag" data-i18n="galTag">05 - HARDWARE GALLERY</span>
           <h2 class="section-title" data-i18n="galTitle">Build Gallery</h2>
           <p class="section-subtitle" data-i18n="galSubtitle">
             Close-up views of the wired breadboards, 8-bit W-Bus, ALU module, and clock sequencer. Click any photo to expand.
@@ -348,20 +315,15 @@
         </div>
 
         <div id="gallery-grid" class="gallery-grid"></div>
+
+        <div id="gallery-video-wrap" class="gallery-video-wrap"></div>
       </div>
     </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- 7. FOOTER                                                             -->
-  <!-- ===================================================================== -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <div class="power-indicator">
-          <span class="power-led" aria-hidden="true"></span>
-          <span class="power-text" data-i18n="footerPower">POWER ON // 5.00V DC</span>
-        </div>
         <h3 id="footer-team-name">SAP-1 Hardware Engineering Team</h3>
         <p id="footer-university">Faculty of Engineering — Computer &amp; Systems Engineering Dept.</p>
         <p id="footer-course" class="footer-course">Digital Logic &amp; Computer Architecture Lab</p>
@@ -377,9 +339,6 @@
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- TEAM MEMBER MODAL                                                     -->
-  <!-- ===================================================================== -->
   <div id="team-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-member-name" hidden>
     <div class="modal-card glass-card">
       <button id="team-modal-close" class="modal-close" type="button" aria-label="Close modal">&times;</button>
@@ -398,9 +357,6 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- GALLERY LIGHTBOX                                                      -->
-  <!-- ===================================================================== -->
   <div id="lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-card glass-card">
       <button id="lightbox-close" class="modal-close" type="button" aria-label="Close lightbox">&times;</button>
@@ -417,14 +373,12 @@
     </div>
   </div>
 
-  <!-- Project Scripts (Never blocked by external CDNs) -->
   <script src="js/config.js" defer></script>
   <script src="js/background.js" defer></script>
   <script src="js/hero-breadboard.js" defer></script>
   <script src="js/architecture.js" defer></script>
   <script src="js/main.js" defer></script>
 
-  <!-- Optional GSAP enhancement loaded asynchronously -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" async></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" async></script>
 </body>
