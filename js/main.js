@@ -238,6 +238,7 @@
 
   function renderTeam() {
     const supervisorWrap = document.getElementById('supervisor-wrap');
+    const taWrap = document.getElementById('ta-supervisors-wrap');
     const grid = document.getElementById('team-grid');
     if (!grid) return;
 
@@ -247,6 +248,15 @@
       supervisorWrap.innerHTML = '';
       if (typeof SUPERVISOR !== 'undefined' && SUPERVISOR) {
         supervisorWrap.appendChild(createPersonCard(SUPERVISOR, viewLabel));
+      }
+    }
+
+    if (taWrap) {
+      taWrap.innerHTML = '';
+      if (typeof CO_SUPERVISORS !== 'undefined' && Array.isArray(CO_SUPERVISORS)) {
+        CO_SUPERVISORS.forEach((ta) => {
+          taWrap.appendChild(createPersonCard(ta, viewLabel));
+        });
       }
     }
 

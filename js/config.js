@@ -41,6 +41,29 @@ const SUPERVISOR = {
   bioAr: 'المشرف على مشروع حاسوب SAP-1 ذو الـ 8 بت، والموجّه لتصميم البنية والتحقق من الهاردوير.'
 };
 
+const CO_SUPERVISORS = [
+  {
+    id: 'ta-1',
+    name: 'ENG. Esraa Shatat',
+    nameAr: 'م. إسراء شتات',
+    role: 'Teaching Assistant & Co-Supervisor',
+    roleAr: 'معيدة ومشرفة على المشروع',
+    photo: 'assets/team/esraa-shatat.jpg',
+    bio: 'Teaching Assistant supervising the SAP-1 8-bit breadboard computer implementation, hardware testing, and lab guidance.',
+    bioAr: 'معيدة ومشرفة على تنفيذ مشروع حاسوب SAP-1 على ألواح التجارب ومتابعة الاختبارات العملية.'
+  },
+  {
+    id: 'ta-2',
+    name: 'ENG. Asmaa Emad',
+    nameAr: 'م. أسماء عماد',
+    role: 'Teaching Assistant & Co-Supervisor',
+    roleAr: 'معيدة ومشرفة على المشروع',
+    photo: 'assets/team/asmaa-emad.jpg',
+    bio: 'Teaching Assistant supervising the SAP-1 8-bit breadboard computer implementation, hardware testing, and lab guidance.',
+    bioAr: 'معيدة ومشرفة على تنفيذ مشروع حاسوب SAP-1 على ألواح التجارب ومتابعة الاختبارات العملية.'
+  }
+];
+
 const TEAM_MEMBERS = [
   {
     id: 'member-1',
@@ -48,7 +71,7 @@ const TEAM_MEMBERS = [
     nameAr: 'أحمد عبد الباسط',
     role: 'Team Leader',
     roleAr: 'قائد الفريق (Team Leader)',
-    photo: createAvatarPlaceholder('AA', 1),
+    photo: 'assets/team/ahmed-abdelbaset.jpg',
     bio: 'Team Leader of the SAP-1 breadboard computer project, coordinating the team and overall project execution.',
     bioAr: 'قائد فريق مشروع حاسوب SAP-1 على ألواح التجارب، والمسؤول عن قيادة الفريق وتنسيق سير العمل.'
   },

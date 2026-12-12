@@ -47,28 +47,12 @@ body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  background: linear-gradient(125deg, #0b0d13 0%, #171324 34%, #1d1414 68%, #0f1520 100%);
-  background-size: 300% 300%;
-  animation: bgGradientShift 18s ease infinite;
+  background: linear-gradient(125deg, #0b0d13 0%, #151221 40%, #191314 75%, #0f141e 100%);
   color: var(--text-primary);
   font-family: var(--font-body);
   line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-}
-
-@keyframes bgGradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
 }
 
 button,
@@ -957,7 +941,6 @@ main {
 .stat-card {
   padding: 1.6rem 1.25rem;
   text-align: center;
-  animation: floatLevitate 5.2s ease-in-out infinite;
 }
 
 .stat-card:nth-child(2) {
@@ -1009,7 +992,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  animation: floatLevitate 6s ease-in-out infinite;
 }
 
 .about-card:nth-child(2) {
@@ -1424,7 +1406,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  animation: floatLevitate 5.8s ease-in-out infinite;
 }
 
 .hw-card:nth-child(2) {
@@ -1562,7 +1543,6 @@ main {
   padding: 2rem 1.5rem 1.6rem;
   text-align: center;
   cursor: pointer;
-  animation: floatLevitate 6.2s ease-in-out infinite;
 }
 
 #supervisor.section {
@@ -1582,6 +1562,19 @@ main {
 .supervisor-wrap .team-card {
   width: 100%;
   max-width: 380px;
+}
+
+.ta-supervisors-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.6rem;
+  margin-top: 1.6rem;
+}
+
+.ta-supervisors-wrap .team-card {
+  width: 100%;
+  max-width: 350px;
 }
 
 .team-card:nth-child(6n+2) {
@@ -1711,7 +1704,6 @@ main {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  animation: floatLevitate 6.4s ease-in-out infinite;
 }
 
 .gallery-card:nth-child(2) {
