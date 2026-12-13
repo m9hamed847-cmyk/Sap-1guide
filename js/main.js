@@ -161,7 +161,7 @@
       const suffix = currentLang === 'ar' ? stat.suffixAr : stat.suffix;
       const label = currentLang === 'ar' ? stat.labelAr : stat.labelEn;
       card.innerHTML = `
-        <div class="stat-value" data-target="${stat.value}" data-suffix="${suffix}" dir="ltr">0${suffix}</div>
+        <div class="stat-value" data-target="${stat.value}" data-suffix="${suffix}" dir="${currentLang === 'ar' ? 'rtl' : 'ltr'}">0${suffix}</div>
         <div class="stat-label">${label}</div>
       `;
       grid.appendChild(card);
@@ -222,7 +222,7 @@
       </div>
       <h3 class="team-name">${name}</h3>
       <p class="team-role">${role}</p>
-      <span class="team-profile-cta">${viewLabel} &rarr;</span>
+      <span class="team-profile-cta">${viewLabel} ${currentLang === 'ar' ? '&larr;' : '&rarr;'}</span>
     `;
 
     card.addEventListener('click', () => openTeamModal(person));

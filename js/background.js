@@ -1,4 +1,4 @@
-(function initGradientStarsBackground() {
+(function initStarsBackground() {
   const canvas = document.getElementById('pcb-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -11,36 +11,24 @@
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let mouseX = -9999;
-  let mouseY = -9999;
-  let smoothMouseX = -9999;
-  let smoothMouseY = -9999;
   let scrollY = window.scrollY || 0;
   let time = 0;
   let rafId = null;
   let stars = [];
 
-  const STAR_PALETTE = [
-    '244, 242, 238',
-    '245, 158, 11',
-    '129, 140, 248'
-  ];
-
   function buildStars() {
     const count = width < 768 ? 48 : 88;
     stars = [];
     for (let i = 0; i < count; i++) {
-      const tintIdx = i % 7 === 0 ? 1 : (i % 9 === 0 ? 2 : 0);
       stars.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: 0.7 + Math.random() * 1.5,
-        baseAlpha: 0.22 + Math.random() * 0.55,
-        twinkleSpeed: 1.2 + Math.random() * 2.4,
+        r: 0.7 + Math.random() * 1.4,
+        baseAlpha: 0.18 + Math.random() * 0.5,
+        twinkleSpeed: 1.2 + Math.random() * 2.2,
         phase: Math.random() * Math.PI * 2,
-        driftX: (Math.random() - 0.5) * 0.14,
-        driftY: -0.08 - Math.random() * 0.18,
-        rgb: STAR_PALETTE[tintIdx]
+        driftX: (Math.random() - 0.5) * 0.12,
+        driftY: -0.06 - Math.random() * 0.16
       });
     }
   }
@@ -79,22 +67,6 @@
     ctx.fillStyle = grad2;
     ctx.fillRect(0, 0, width, height);
 
-    if (mouseX > -1000 && mouseY > -1000) {
-      if (smoothMouseX < -1000) {
-        smoothMouseX = mouseX;
-        smoothMouseY = mouseY;
-      } else {
-        smoothMouseX += (mouseX - smoothMouseX) * 0.08;
-        smoothMouseY += (mouseY - smoothMouseY) * 0.08;
-      }
-      const spot = ctx.createRadialGradient(smoothMouseX, smoothMouseY, 0, smoothMouseX, smoothMouseY, 240);
-      spot.addColorStop(0, 'rgba(245, 158, 11, 0.08)');
-      spot.addColorStop(0.6, 'rgba(129, 140, 248, 0.03)');
-      spot.addColorStop(1, 'rgba(11, 13, 19, 0)');
-      ctx.fillStyle = spot;
-      ctx.fillRect(0, 0, width, height);
-    }
-
     const scrollOffset = scrollY * 0.08;
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
@@ -110,7 +82,7 @@
       const twinkle = isStatic ? 1 : (0.55 + 0.45 * Math.sin(time * s.twinkleSpeed + s.phase));
       const alpha = (s.baseAlpha * twinkle).toFixed(3);
 
-      ctx.fillStyle = `rgba(${s.rgb}, ${alpha})`;
+      ctx.fillStyle = `rgba(232, 234, 240, ${alpha})`;
       ctx.beginPath();
       ctx.arc(s.x, drawY, s.r, 0, Math.PI * 2);
       ctx.fill();
@@ -131,11 +103,6 @@
     resize();
     if (isMotionOff()) renderFrame(true);
   });
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  }, { passive: true });
 
   window.addEventListener('scroll', () => {
     scrollY = window.scrollY || 0;
