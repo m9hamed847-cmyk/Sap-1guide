@@ -34,7 +34,7 @@
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = 1;
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.floor(width * dpr);
@@ -83,9 +83,8 @@
       const alpha = (s.baseAlpha * twinkle).toFixed(3);
 
       ctx.fillStyle = `rgba(232, 234, 240, ${alpha})`;
-      ctx.beginPath();
-      ctx.arc(s.x, drawY, s.r, 0, Math.PI * 2);
-      ctx.fill();
+      const size = s.r * 1.6;
+      ctx.fillRect(s.x, drawY, size, size);
     }
   }
 
