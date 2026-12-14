@@ -169,7 +169,7 @@ window.ArchitectureModule = (function () {
     const t = svgEl('text', {
       x, y,
       'text-anchor': 'middle',
-      'font-family': 'Space Grotesk, monospace',
+      'font-family': 'Cairo, monospace',
       'font-size': '11.5',
       'font-weight': '700'
     }, g);
@@ -218,27 +218,27 @@ window.ArchitectureModule = (function () {
       }, defs);
       svgEl('path', {
         d: 'M 0 1.5 L 8.5 5 L 0 8.5 z',
-        fill: colorKey === 'teal' ? '#F59E0B' : '#3A3F52'
+        fill: colorKey === 'teal' ? '#F59E0B' : '#4D3F36'
       }, marker);
     });
 
     const gridG = svgEl('g', { opacity: '0.18' }, svg);
     for (let x = 40; x < 1120; x += 40) {
-      svgEl('line', { x1: x, y1: 0, x2: x, y2: 790, stroke: '#3A3F52', 'stroke-width': '0.6' }, gridG);
+      svgEl('line', { x1: x, y1: 0, x2: x, y2: 790, stroke: '#4D3F36', 'stroke-width': '0.6' }, gridG);
     }
     for (let y = 40; y < 790; y += 40) {
-      svgEl('line', { x1: 0, y1: y, x2: 1120, y2: y, stroke: '#3A3F52', 'stroke-width': '0.6' }, gridG);
+      svgEl('line', { x1: 0, y1: y, x2: 1120, y2: y, stroke: '#4D3F36', 'stroke-width': '0.6' }, gridG);
     }
 
     const wbusG = svgEl('g', {}, svg);
     svgEl('line', { x1: 560, y1: 42, x2: 560, y2: 650, class: 'wbus-core' }, wbusG);
     svgEl('rect', {
       x: 516, y: 12, width: 88, height: 24, rx: 6,
-      fill: '#0B0D13', stroke: '#F59E0B', 'stroke-width': '1.6'
+      fill: '#120E12', stroke: '#F59E0B', 'stroke-width': '1.6'
     }, wbusG);
     const wLabel = svgEl('text', {
       x: 560, y: 28, 'text-anchor': 'middle', fill: '#F59E0B',
-      'font-family': 'Orbitron, sans-serif', 'font-size': '12', 'font-weight': '800'
+      'font-family': 'Cairo, sans-serif', 'font-size': '12', 'font-weight': '800'
     }, wbusG);
     wLabel.textContent = 'W BUS (8)';
 
@@ -254,11 +254,11 @@ window.ArchitectureModule = (function () {
       if (bitWidth && bitPos) {
         svgEl('rect', {
           x: bitPos.x - 10, y: bitPos.y - 9, width: 20, height: 18, rx: 4,
-          fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '1'
+          fill: '#120E12', stroke: '#4D3F36', 'stroke-width': '1'
         }, connG);
         const bt = svgEl('text', {
           x: bitPos.x, y: bitPos.y + 4, 'text-anchor': 'middle',
-          fill: '#9DB1CB', 'font-family': 'Orbitron, sans-serif', 'font-size': '10', 'font-weight': '700'
+          fill: '#BFB4A8', 'font-family': 'Cairo, sans-serif', 'font-size': '10', 'font-weight': '700'
         }, connG);
         bt.textContent = bitWidth;
       }
@@ -289,24 +289,24 @@ window.ArchitectureModule = (function () {
 
       const t1 = svgEl('text', {
         x: x + w / 2, y: y + 26, 'text-anchor': 'middle',
-        fill: '#F4F2EE', 'font-family': 'Orbitron, sans-serif', 'font-size': '15', 'font-weight': '700'
+        fill: '#F4F2EE', 'font-family': 'Cairo, sans-serif', 'font-size': '15', 'font-weight': '700'
       }, g);
       t1.textContent = title;
 
       const t2 = svgEl('text', {
         x: x + w / 2, y: y + 44, 'text-anchor': 'middle',
-        fill: '#9DB1CB', 'font-family': 'Space Grotesk, monospace', 'font-size': '11'
+        fill: '#BFB4A8', 'font-family': 'Cairo, monospace', 'font-size': '11'
       }, g);
       t2.textContent = sub;
 
       if (regId) {
         svgEl('rect', {
           x: x + w / 2 - 48, y: y + 54, width: 96, height: 22, rx: 5,
-          fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '1.2'
+          fill: '#120E12', stroke: '#4D3F36', 'stroke-width': '1.2'
         }, g);
         const rt = svgEl('text', {
           x: x + w / 2, y: y + 69, 'text-anchor': 'middle',
-          fill: '#F59E0B', 'font-family': 'Space Grotesk, monospace', 'font-size': '13.5', 'font-weight': '700'
+          fill: '#F59E0B', 'font-family': 'Cairo, monospace', 'font-size': '13.5', 'font-weight': '700'
         }, g);
         dom.regTexts[regId] = rt;
       }
@@ -329,7 +329,7 @@ window.ArchitectureModule = (function () {
     svgEl('rect', { x: 720, y: 582, width: 280, height: 96, rx: 10, class: 'block-box' }, dispG);
     const dispTitle = svgEl('text', {
       x: 860, y: 608, 'text-anchor': 'middle',
-      fill: '#F4F2EE', 'font-family': 'Orbitron, sans-serif', 'font-size': '13.5', 'font-weight': '700'
+      fill: '#F4F2EE', 'font-family': 'Cairo, sans-serif', 'font-size': '13.5', 'font-weight': '700'
     }, dispG);
     dispTitle.textContent = 'Binary Display';
 
@@ -338,11 +338,11 @@ window.ArchitectureModule = (function () {
       const lx = 748 + i * 32;
       const led = svgEl('circle', {
         cx: lx, cy: 642, r: 10,
-        fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '2'
+        fill: '#120E12', stroke: '#4D3F36', 'stroke-width': '2'
       }, dispG);
       const bitLbl = svgEl('text', {
         x: lx, y: 667, 'text-anchor': 'middle',
-        fill: '#9DB1CB', 'font-family': 'Space Grotesk, monospace', 'font-size': '9.5'
+        fill: '#BFB4A8', 'font-family': 'Cairo, monospace', 'font-size': '9.5'
       }, dispG);
       bitLbl.textContent = `D${7 - i}`;
       dom.displayLeds.push(led);
@@ -354,17 +354,17 @@ window.ArchitectureModule = (function () {
 
     const ctrlTitle = svgEl('text', {
       x: 286, y: 572, 'text-anchor': 'middle',
-      fill: '#F4F2EE', 'font-family': 'Orbitron, sans-serif', 'font-size': '14', 'font-weight': '800'
+      fill: '#F4F2EE', 'font-family': 'Cairo, sans-serif', 'font-size': '14', 'font-weight': '800'
     }, ctrlG);
     ctrlTitle.textContent = 'Control Unit (Controller–Sequencer)';
 
     svgEl('rect', {
       x: 82, y: 588, width: 408, height: 64, rx: 8,
-      fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '1.4'
+      fill: '#120E12', stroke: '#4D3F36', 'stroke-width': '1.4'
     }, ctrlG);
     const rcLbl = svgEl('text', {
-      x: 96, y: 607, fill: '#9DB1CB',
-      'font-family': 'Orbitron, sans-serif', 'font-size': '10.5', 'font-weight': '700'
+      x: 96, y: 607, fill: '#BFB4A8',
+      'font-family': 'Cairo, sans-serif', 'font-size': '10.5', 'font-weight': '700'
     }, ctrlG);
     rcLbl.textContent = 'RING COUNTER';
 
@@ -373,11 +373,11 @@ window.ArchitectureModule = (function () {
       const tx = 96 + (i - 1) * 64;
       const box = svgEl('rect', {
         x: tx, y: 616, width: 54, height: 26, rx: 6,
-        fill: '#161923', stroke: '#3A3F52', 'stroke-width': '1.5'
+        fill: '#1E171C', stroke: '#4D3F36', 'stroke-width': '1.5'
       }, ctrlG);
       const txt = svgEl('text', {
         x: tx + 27, y: 634, 'text-anchor': 'middle',
-        fill: '#9DB1CB', 'font-family': 'Orbitron, sans-serif', 'font-size': '12', 'font-weight': '700'
+        fill: '#BFB4A8', 'font-family': 'Cairo, sans-serif', 'font-size': '12', 'font-weight': '700'
       }, ctrlG);
       txt.textContent = `T${i}`;
       dom.tNodes[`T${i}`] = { box, txt };
@@ -385,11 +385,11 @@ window.ArchitectureModule = (function () {
 
     svgEl('rect', {
       x: 82, y: 664, width: 408, height: 80, rx: 8,
-      fill: '#0B0D13', stroke: '#3A3F52', 'stroke-width': '1.4'
+      fill: '#120E12', stroke: '#4D3F36', 'stroke-width': '1.4'
     }, ctrlG);
     const conHeader = svgEl('text', {
       x: 96, y: 682, fill: '#F59E0B',
-      'font-family': 'Orbitron, sans-serif', 'font-size': '10.5', 'font-weight': '700'
+      'font-family': 'Cairo, sans-serif', 'font-size': '10.5', 'font-weight': '700'
     }, ctrlG);
     conHeader.textContent = 'CON =';
 
@@ -399,11 +399,11 @@ window.ArchitectureModule = (function () {
       drawSignalLabel(ctrlG, cx, 704, def.label, def.activeLow, `svg-con-lbl-${def.key}`);
       const bitBox = svgEl('rect', {
         x: cx - 11, y: 712, width: 22, height: 22, rx: 4,
-        fill: '#161923', stroke: '#3A3F52', 'stroke-width': '1.2'
+        fill: '#1E171C', stroke: '#4D3F36', 'stroke-width': '1.2'
       }, ctrlG);
       const bitVal = svgEl('text', {
         x: cx, y: 727, 'text-anchor': 'middle',
-        fill: '#F4F2EE', 'font-family': 'Orbitron, sans-serif', 'font-size': '11.5', 'font-weight': '800'
+        fill: '#F4F2EE', 'font-family': 'Cairo, sans-serif', 'font-size': '11.5', 'font-weight': '800'
       }, ctrlG);
       bitVal.textContent = def.activeLow ? '1' : '0';
       dom.conTexts[def.key] = { bitBox, bitVal };
@@ -452,7 +452,7 @@ window.ArchitectureModule = (function () {
 
     svgEl('path', {
       d: 'M 512 650 H 532 V 768 H 42 V 60 H 60',
-      fill: 'none', stroke: '#3A3F52', 'stroke-width': '1.2', 'stroke-dasharray': '4 4', opacity: '0.6'
+      fill: 'none', stroke: '#4D3F36', 'stroke-width': '1.2', 'stroke-dasharray': '4 4', opacity: '0.6'
     }, sigG);
 
     dom.pulseLayer = svgEl('g', { id: 'sap1-pulse-layer' }, svg);
@@ -756,8 +756,8 @@ window.ArchitectureModule = (function () {
         led.setAttribute('stroke', '#F4F2EE');
         led.style.filter = 'drop-shadow(0 0 8px #F59E0B)';
       } else {
-        led.setAttribute('fill', '#0B0D13');
-        led.setAttribute('stroke', '#3A3F52');
+        led.setAttribute('fill', '#120E12');
+        led.setAttribute('stroke', '#4D3F36');
         led.style.filter = 'none';
       }
     });
@@ -773,9 +773,9 @@ window.ArchitectureModule = (function () {
     const activeT = `T${state.tIndex + 1}`;
     Object.entries(dom.tNodes).forEach(([k, obj]) => {
       const isCurr = k === activeT;
-      obj.box.setAttribute('stroke', isCurr ? '#F59E0B' : '#3A3F52');
-      obj.box.setAttribute('fill', isCurr ? 'rgba(245, 158, 11, 0.22)' : '#161923');
-      obj.txt.setAttribute('fill', isCurr ? '#F59E0B' : '#9DB1CB');
+      obj.box.setAttribute('stroke', isCurr ? '#F59E0B' : '#4D3F36');
+      obj.box.setAttribute('fill', isCurr ? 'rgba(245, 158, 11, 0.22)' : '#1E171C');
+      obj.txt.setAttribute('fill', isCurr ? '#F59E0B' : '#BFB4A8');
     });
 
     const tEl = document.getElementById('sim-tstate');
@@ -828,8 +828,8 @@ window.ArchitectureModule = (function () {
     if (svgObj) {
       svgObj.bitVal.textContent = String(val);
       svgObj.bitVal.setAttribute('fill', asserted ? '#F59E0B' : '#F4F2EE');
-      svgObj.bitBox.setAttribute('stroke', asserted ? '#F59E0B' : '#3A3F52');
-      svgObj.bitBox.setAttribute('fill', asserted ? 'rgba(245, 158, 11, 0.2)' : '#161923');
+      svgObj.bitBox.setAttribute('stroke', asserted ? '#F59E0B' : '#4D3F36');
+      svgObj.bitBox.setAttribute('fill', asserted ? 'rgba(245, 158, 11, 0.2)' : '#1E171C');
     }
     const htmlCell = dom.conBitHtml[def.key];
     if (htmlCell) {

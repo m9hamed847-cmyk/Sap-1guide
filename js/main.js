@@ -11,11 +11,11 @@
       case 'breadboards':
         return `
           <svg viewBox="0 0 220 72" aria-hidden="true">
-            <rect x="10" y="8" width="200" height="56" rx="7" fill="#050A22" stroke="#3D5170" stroke-width="1.6"/>
-            <line class="anim-bb-rail" x1="20" y1="16" x2="200" y2="16" stroke="#5FC1C1" stroke-width="2" opacity="0.8"/>
-            <line x1="20" y1="56" x2="200" y2="56" stroke="#3D5170" stroke-width="2"/>
-            <rect x="20" y="33" width="180" height="6" rx="2" fill="#172042"/>
-            <g fill="#3D5170">
+            <rect x="10" y="8" width="200" height="56" rx="7" fill="#0B0D13" stroke="#3A3F52" stroke-width="1.6"/>
+            <line class="anim-bb-rail" x1="20" y1="16" x2="200" y2="16" stroke="#F59E0B" stroke-width="2" opacity="0.8"/>
+            <line x1="20" y1="56" x2="200" y2="56" stroke="#3A3F52" stroke-width="2"/>
+            <rect x="20" y="33" width="180" height="6" rx="2" fill="#161923"/>
+            <g fill="#3A3F52">
               <circle cx="34" cy="25" r="2"/><circle cx="50" cy="25" r="2"/><circle cx="66" cy="25" r="2"/>
               <circle cx="82" cy="25" r="2"/><circle cx="98" cy="25" r="2"/><circle cx="114" cy="25" r="2"/>
               <circle cx="130" cy="25" r="2"/><circle cx="146" cy="25" r="2"/><circle cx="162" cy="25" r="2"/>
@@ -29,41 +29,41 @@
       case 'wires':
         return `
           <svg viewBox="0 0 220 72" aria-hidden="true">
-            <path class="anim-wire" d="M24 54 V24 Q24 14 34 14 H102 Q112 14 112 24 V54" fill="none" stroke="#5FC1C1" stroke-width="3" stroke-linecap="round"/>
-            <path class="anim-wire" d="M56 54 V32 Q56 22 66 22 H148 Q158 22 158 32 V54" fill="none" stroke="#E8F1F5" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
-            <path class="anim-wire" d="M88 54 V40 Q88 30 98 30 H186 Q196 30 196 40 V54" fill="none" stroke="#3D5170" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="24" cy="54" r="3.5" fill="#5FC1C1"/>
-            <circle cx="112" cy="54" r="3.5" fill="#5FC1C1"/>
-            <circle cx="56" cy="54" r="3" fill="#E8F1F5"/>
-            <circle cx="158" cy="54" r="3" fill="#E8F1F5"/>
-            <circle cx="88" cy="54" r="3.5" fill="#3D5170"/>
-            <circle cx="196" cy="54" r="3.5" fill="#3D5170"/>
+            <path class="anim-wire" d="M24 54 V24 Q24 14 34 14 H102 Q112 14 112 24 V54" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <path class="anim-wire" d="M56 54 V32 Q56 22 66 22 H148 Q158 22 158 32 V54" fill="none" stroke="#F4F2EE" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+            <path class="anim-wire" d="M88 54 V40 Q88 30 98 30 H186 Q196 30 196 40 V54" fill="none" stroke="#3A3F52" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="54" r="3.5" fill="#F59E0B"/>
+            <circle cx="112" cy="54" r="3.5" fill="#F59E0B"/>
+            <circle cx="56" cy="54" r="3" fill="#F4F2EE"/>
+            <circle cx="158" cy="54" r="3" fill="#F4F2EE"/>
+            <circle cx="88" cy="54" r="3.5" fill="#3A3F52"/>
+            <circle cx="196" cy="54" r="3.5" fill="#3A3F52"/>
           </svg>`;
       case 'resistors':
         return `
           <svg viewBox="0 0 220 72" aria-hidden="true">
-            <line x1="16" y1="36" x2="204" y2="36" stroke="#3D5170" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M56 22 Q64 18 72 22 H148 Q156 18 164 22 V50 Q156 54 148 50 H72 Q64 54 56 50 Z" fill="#172042" stroke="#5FC1C1" stroke-width="1.8"/>
-            <rect class="anim-resistor-band" x="76" y="21" width="9" height="30" rx="1.5" fill="#5FC1C1"/>
-            <rect class="anim-resistor-band" x="96" y="22" width="9" height="28" rx="1.5" fill="#E8F1F5" opacity="0.85"/>
-            <rect class="anim-resistor-band" x="116" y="22" width="9" height="28" rx="1.5" fill="#3D5170"/>
-            <rect class="anim-resistor-band" x="138" y="21" width="7" height="30" rx="1.5" fill="#5FC1C1" opacity="0.65"/>
+            <line x1="16" y1="36" x2="204" y2="36" stroke="#3A3F52" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M56 22 Q64 18 72 22 H148 Q156 18 164 22 V50 Q156 54 148 50 H72 Q64 54 56 50 Z" fill="#161923" stroke="#F59E0B" stroke-width="1.8"/>
+            <rect class="anim-resistor-band" x="76" y="21" width="9" height="30" rx="1.5" fill="#F59E0B"/>
+            <rect class="anim-resistor-band" x="96" y="22" width="9" height="28" rx="1.5" fill="#F4F2EE" opacity="0.85"/>
+            <rect class="anim-resistor-band" x="116" y="22" width="9" height="28" rx="1.5" fill="#3A3F52"/>
+            <rect class="anim-resistor-band" x="138" y="21" width="7" height="30" rx="1.5" fill="#F59E0B" opacity="0.65"/>
           </svg>`;
       case 'leds':
         return `
           <svg viewBox="0 0 220 72" aria-hidden="true">
             <g transform="translate(22, 14)">
-              <circle class="anim-led-dot" cx="20" cy="22" r="11" fill="#5FC1C1" stroke="#E8F1F5" stroke-width="1.6"/>
-              <circle cx="56" cy="22" r="11" fill="#172042" stroke="#3D5170" stroke-width="1.8"/>
-              <circle class="anim-led-dot" cx="92" cy="22" r="11" fill="#5FC1C1" stroke="#E8F1F5" stroke-width="1.6"/>
-              <circle class="anim-led-dot" cx="128" cy="22" r="11" fill="#5FC1C1" stroke="#E8F1F5" stroke-width="1.6"/>
-              <circle cx="164" cy="22" r="11" fill="#172042" stroke="#3D5170" stroke-width="1.8"/>
+              <circle class="anim-led-dot" cx="20" cy="22" r="11" fill="#F59E0B" stroke="#F4F2EE" stroke-width="1.6"/>
+              <circle cx="56" cy="22" r="11" fill="#161923" stroke="#3A3F52" stroke-width="1.8"/>
+              <circle class="anim-led-dot" cx="92" cy="22" r="11" fill="#F59E0B" stroke="#F4F2EE" stroke-width="1.6"/>
+              <circle class="anim-led-dot" cx="128" cy="22" r="11" fill="#F59E0B" stroke="#F4F2EE" stroke-width="1.6"/>
+              <circle cx="164" cy="22" r="11" fill="#161923" stroke="#3A3F52" stroke-width="1.8"/>
             </g>
           </svg>`;
       case 'ics':
         return `
           <svg viewBox="0 0 220 72" aria-hidden="true">
-            <g fill="#3D5170">
+            <g fill="#3A3F52">
               <rect class="anim-ic-pin" x="56" y="10" width="8" height="10" rx="1"/>
               <rect class="anim-ic-pin" x="76" y="10" width="8" height="10" rx="1"/>
               <rect class="anim-ic-pin" x="96" y="10" width="8" height="10" rx="1"/>
@@ -77,17 +77,17 @@
               <rect class="anim-ic-pin" x="136" y="52" width="8" height="10" rx="1"/>
               <rect class="anim-ic-pin" x="156" y="52" width="8" height="10" rx="1"/>
             </g>
-            <rect x="44" y="18" width="132" height="36" rx="5" fill="#172042" stroke="#5FC1C1" stroke-width="1.8"/>
-            <circle cx="56" cy="36" r="4.5" fill="#050A22" stroke="#3D5170"/>
-            <text x="114" y="40" text-anchor="middle" fill="#E8F1F5" font-family="Orbitron, sans-serif" font-size="11" font-weight="700">74LS SERIES</text>
+            <rect x="44" y="18" width="132" height="36" rx="5" fill="#161923" stroke="#F59E0B" stroke-width="1.8"/>
+            <circle cx="56" cy="36" r="4.5" fill="#0B0D13" stroke="#3A3F52"/>
+            <text x="114" y="40" text-anchor="middle" fill="#F4F2EE" font-family="Orbitron, sans-serif" font-size="11" font-weight="700">74LS SERIES</text>
           </svg>`;
       case 'clock':
         return `
           <svg viewBox="0 0 220 72" aria-hidden="true">
-            <path class="anim-clock-wave" d="M16 50 H44 V20 H74 V50 H104 V20 H134 V50 H164 V20 H194 V50 H208" fill="none" stroke="#5FC1C1" stroke-width="2.6" stroke-dasharray="14 4"/>
-            <circle cx="44" cy="20" r="3" fill="#E8F1F5"/>
-            <circle cx="104" cy="20" r="3" fill="#E8F1F5"/>
-            <circle cx="164" cy="20" r="3" fill="#E8F1F5"/>
+            <path class="anim-clock-wave" d="M16 50 H44 V20 H74 V50 H104 V20 H134 V50 H164 V20 H194 V50 H208" fill="none" stroke="#F59E0B" stroke-width="2.6" stroke-dasharray="14 4"/>
+            <circle cx="44" cy="20" r="3" fill="#F4F2EE"/>
+            <circle cx="104" cy="20" r="3" fill="#F4F2EE"/>
+            <circle cx="164" cy="20" r="3" fill="#F4F2EE"/>
           </svg>`;
       default:
         return '';

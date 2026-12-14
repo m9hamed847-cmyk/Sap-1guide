@@ -215,17 +215,17 @@ main {
 .glass-card {
   background: linear-gradient(
     135deg,
-    rgba(52, 34, 24, 0.36) 0%,
-    rgba(32, 22, 34, 0.28) 52%,
-    rgba(22, 16, 24, 0.34) 100%
+    rgba(92, 45, 28, 0.34) 0%,
+    rgba(62, 26, 54, 0.28) 52%,
+    rgba(24, 16, 28, 0.42) 100%
   );
-  backdrop-filter: blur(12px) saturate(135%);
-  -webkit-backdrop-filter: blur(12px) saturate(135%);
-  border: 1px solid rgba(245, 158, 11, 0.22);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border: 1px solid rgba(245, 158, 11, 0.28);
   border-radius: var(--radius-md);
   box-shadow:
-    inset 0 1px 0 rgba(255, 244, 224, 0.14),
-    inset 0 -1px 0 rgba(249, 115, 22, 0.08),
+    inset 0 1px 0 rgba(255, 240, 220, 0.16),
+    inset 0 -1px 0 rgba(236, 72, 153, 0.1),
     0 14px 32px rgba(0, 0, 0, 0.45);
   transition:
     border-color 0.3s var(--ease-smooth),
@@ -236,17 +236,17 @@ main {
 }
 
 .glass-card:hover {
-  border-color: rgba(249, 115, 22, 0.46);
+  border-color: rgba(249, 115, 22, 0.58);
   background: linear-gradient(
     135deg,
-    rgba(68, 41, 25, 0.46) 0%,
-    rgba(44, 25, 40, 0.36) 55%,
-    rgba(26, 18, 28, 0.42) 100%
+    rgba(116, 54, 30, 0.44) 0%,
+    rgba(78, 30, 66, 0.36) 55%,
+    rgba(28, 18, 32, 0.48) 100%
   );
   box-shadow:
-    inset 0 1px 0 rgba(255, 244, 224, 0.24),
+    inset 0 1px 0 rgba(255, 240, 220, 0.26),
     0 18px 40px rgba(0, 0, 0, 0.52),
-    0 0 22px rgba(245, 158, 11, 0.14);
+    0 0 24px rgba(245, 158, 11, 0.18);
 }
 
 .navbar,
@@ -258,36 +258,59 @@ main {
   -webkit-backdrop-filter: blur(10px);
 }
 
+@keyframes cardAmbientGlow {
+  0%, 100% {
+    border-color: rgba(245, 158, 11, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 220, 0.16),
+      0 14px 32px rgba(0, 0, 0, 0.45),
+      0 0 16px rgba(245, 158, 11, 0.14);
+  }
+  50% {
+    border-color: rgba(249, 115, 22, 0.58);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 220, 0.28),
+      0 18px 38px rgba(0, 0, 0, 0.5),
+      0 0 28px rgba(245, 158, 11, 0.28),
+      0 0 46px rgba(249, 115, 22, 0.12);
+  }
+}
+
 .stat-card,
 .about-card,
 .hw-card,
-.team-card {
+.team-card,
+.gallery-card,
+.gallery-video-card {
   position: relative;
   overflow: hidden;
   contain: layout style;
+  animation: cardAmbientGlow 3.8s ease-in-out infinite;
 }
 
 .stat-card::before,
 .about-card::before,
 .hw-card::before,
-.team-card::before {
+.team-card::before,
+.gallery-card::before,
+.gallery-video-card::before {
   content: '';
   position: absolute;
   top: 0;
-  left: -120%;
+  left: -130%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(110deg, transparent, rgba(245, 158, 11, 0.14), transparent);
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 248, 230, 0.14) 48%,
+    rgba(245, 158, 11, 0.18) 52%,
+    transparent 80%
+  );
   transform: skewX(-20deg);
-  transition: left 0.7s var(--ease-smooth);
+  animation: supervisionShimmer 4.5s ease-in-out infinite;
   pointer-events: none;
-}
-
-.stat-card:hover::before,
-.about-card:hover::before,
-.hw-card:hover::before,
-.team-card:hover::before {
-  left: 145%;
+  z-index: 2;
 }
 
 .glass-card-interactive:hover {
@@ -539,17 +562,30 @@ main {
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(22, 25, 35, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(82, 88, 112, 0.55);
-  transition: padding 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+  background: linear-gradient(
+    125deg,
+    rgba(11, 13, 19, 0.56) 0%,
+    rgba(21, 18, 33, 0.52) 40%,
+    rgba(25, 19, 20, 0.56) 75%,
+    rgba(15, 20, 30, 0.54) 100%
+  );
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+  box-shadow: inset 0 -1px 0 rgba(255, 244, 224, 0.08);
+  transition: padding 0.3s var(--ease-smooth), background 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
 }
 
 .navbar.is-scrolled {
-  background: rgba(22, 25, 35, 0.88);
+  background: linear-gradient(
+    125deg,
+    rgba(11, 13, 19, 0.82) 0%,
+    rgba(21, 18, 33, 0.78) 40%,
+    rgba(25, 19, 20, 0.82) 75%,
+    rgba(15, 20, 30, 0.8) 100%
+  );
   border-bottom-color: rgba(245, 158, 11, 0.35);
-  box-shadow: 0 10px 30px rgba(11, 13, 19, 0.75);
+  box-shadow: inset 0 -1px 0 rgba(255, 244, 224, 0.12), 0 10px 30px rgba(11, 13, 19, 0.75);
 }
 
 .nav-inner {
@@ -1051,9 +1087,7 @@ main {
 .arch-workspace {
   position: relative;
   padding: 1.5rem;
-  background: rgba(15, 18, 26, 0.92);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  border-color: rgba(245, 158, 11, 0.24);
   overflow: hidden;
 }
 
@@ -1140,8 +1174,8 @@ main {
 }
 
 .status-pill {
-  background: rgba(11, 13, 19, 0.88);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(20, 15, 19, 0.72);
+  border: 1px solid rgba(245, 158, 11, 0.18);
   border-inline-start: 2px solid var(--teal);
   border-radius: 6px;
   padding: 0.6rem 0.85rem;
@@ -1196,12 +1230,12 @@ main {
   width: 100%;
   overflow-x: hidden;
   border-radius: 8px;
-  background-color: #0B0D13;
+  background-color: rgba(15, 12, 16, 0.68);
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 158, 11, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.05) 1px, transparent 1px);
   background-size: 24px 24px;
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.18);
   padding: 0.75rem;
 }
 
@@ -1223,8 +1257,8 @@ main {
 }
 
 .sap-block .block-box {
-  fill: #131722;
-  stroke: rgba(148, 163, 184, 0.32);
+  fill: rgba(24, 18, 22, 0.92);
+  stroke: rgba(245, 158, 11, 0.28);
   stroke-width: 1.6;
   transition: stroke 0.2s ease, fill 0.2s ease;
 }
@@ -1246,7 +1280,7 @@ main {
 }
 
 .bus-conn {
-  stroke: rgba(148, 163, 184, 0.34);
+  stroke: rgba(180, 150, 120, 0.34);
   stroke-width: 2.2;
   fill: none;
   transition: stroke 0.2s ease;
@@ -1258,7 +1292,7 @@ main {
 }
 
 .signal-line {
-  stroke: rgba(148, 163, 184, 0.28);
+  stroke: rgba(180, 150, 120, 0.28);
   stroke-width: 1.5;
   fill: none;
   transition: stroke 0.2s ease, stroke-width 0.2s ease;
@@ -1463,8 +1497,8 @@ main {
 .hw-visual {
   height: 92px;
   border-radius: var(--radius-sm);
-  background: rgba(11, 13, 19, 0.75);
-  border: 1px solid rgba(82, 88, 112, 0.6);
+  background: linear-gradient(135deg, rgba(11, 13, 19, 0.55), rgba(25, 19, 20, 0.45));
+  border: 1px solid rgba(245, 158, 11, 0.16);
   display: grid;
   place-items: center;
   padding: 0.75rem;
@@ -1600,6 +1634,84 @@ main {
 .ta-supervisors-wrap .team-card {
   width: 100%;
   max-width: 350px;
+}
+
+@keyframes supervisionGlow {
+  0%, 100% {
+    border-color: rgba(234, 179, 8, 0.48);
+    box-shadow:
+      inset 0 1px 0 rgba(254, 240, 138, 0.32),
+      0 14px 34px rgba(0, 0, 0, 0.45),
+      0 0 22px rgba(234, 179, 8, 0.22);
+  }
+  50% {
+    border-color: rgba(253, 224, 71, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(254, 249, 195, 0.48),
+      0 18px 40px rgba(0, 0, 0, 0.5),
+      0 0 34px rgba(234, 179, 8, 0.42),
+      0 0 60px rgba(250, 204, 21, 0.18);
+  }
+}
+
+@keyframes supervisionShimmer {
+  0%, 55% {
+    left: -130%;
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    left: 145%;
+    opacity: 0;
+  }
+}
+
+#supervisor .team-card {
+  background: linear-gradient(
+    135deg,
+    rgba(250, 204, 21, 0.22) 0%,
+    rgba(217, 119, 6, 0.14) 50%,
+    rgba(48, 30, 10, 0.46) 100%
+  );
+  border-color: rgba(250, 204, 21, 0.6);
+  animation: supervisionGlow 3.8s ease-in-out infinite;
+}
+
+#supervisor .neon-ring {
+  border-color: #FACC15;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+}
+
+#supervisor .team-card::before {
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(254, 249, 195, 0.24) 48%,
+    rgba(250, 204, 21, 0.28) 52%,
+    transparent 80%
+  );
+  animation: supervisionShimmer 4.5s ease-in-out infinite;
+}
+
+#supervisor .team-role {
+  color: #FACC15;
+}
+
+#supervisor .team-card:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(234, 179, 8, 0.24) 0%,
+    rgba(180, 134, 26, 0.13) 55%,
+    rgba(38, 28, 12, 0.45) 100%
+  );
+  border-color: rgba(253, 224, 71, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(254, 249, 195, 0.52),
+    0 20px 44px rgba(0, 0, 0, 0.55),
+    0 0 38px rgba(234, 179, 8, 0.52),
+    0 0 68px rgba(250, 204, 21, 0.26);
 }
 
 .team-card:nth-child(6n+2) {
